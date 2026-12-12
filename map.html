@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<title>Stores map · My Khata</title>
+<style>
+:root{--bg:#fff;--card:#fff;--ink:#222;--soft:#6b7280;--line:#e5e7eb;--accent:#2563eb;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#111827;--card:#1f2937;--ink:#f3f4f6;--soft:#9ca3af;--line:#374151}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+header{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);flex:none}
+header h1{font-size:17px;margin:0;flex:1}
+header small{display:block;font-size:12px;font-weight:400;color:var(--soft)}
+.x{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+#map{flex:1 1 55%;min-height:260px;background:#e5e7eb}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 14px;border-top:1px solid var(--line);font-size:12px;color:var(--soft);flex:none}
+.bar button{border:1px solid var(--accent);background:transparent;color:var(--accent);border-radius:20px;padding:6px 12px;font:600 12px Inter,sans-serif;cursor:pointer}
+#list{flex:1 1 35%;overflow-y:auto;padding:8px 14px 16px;border-top:1px solid var(--line)}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 12px;margin-bottom:8px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer}
+.row b{display:block;font-size:14px}.row span{font-size:12px;color:var(--soft)}
+.row a{font-size:13px;font-weight:700;color:var(--accent);text-decoration:none;white-space:nowrap}
+.empty{text-align:center;color:var(--soft);padding:18px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Stores map<small id="sub">Loading…</small></h1></div>
+  <button class="x" id="close" type="button" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="M6 6l12 12"/></svg></button>
+</header>
+<div id="map"></div>
+<div class="bar"><span>🔵 You &nbsp; 🏪 Store</span><button id="exact" type="button">📍 Use my exact location</button><span id="note">Store pins are approximate (city level).</span></div>
+<div id="list"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="map.js"></script>
+<script>
+(function(){
+  const $=id=>document.getElementById(id), K=window.KHMap, esc=K.esc;
+  let shops=[]; try{shops=JSON.parse(localStorage.getItem('kh_shops_cache')||'[]')||[];}catch(e){}
+  let view=null, me=K.myPos();
+  const openStore=u=>{location.href='store/index.html#store='+encodeURIComponent(u);};
+  function list(){
+    const rows=shops.map(s=>({s,d:(me&&K.ok(s))?K.km(me,{lat:Number(s.lat),lng:Number(s.lng)}):null}))
+      .sort((a,b)=>(a.d==null)-(b.d==null)||(a.d||0)-(b.d||0));
+    $('list').innerHTML=rows.length?rows.map(r=>'<div class="row" data-u="'+esc(r.s.username)+'"><div><b>'+esc(r.s.shop_name||r.s.username)+'</b><span>'+esc(r.s.city||'')+(r.d!=null?' · '+(r.d<10?r.d.toFixed(1):Math.round(r.d))+' km':'')+' · '+(r.s.products||[]).length+' products</span></div><a href="#" data-open="'+esc(r.s.username)+'">Open →</a></div>').join(''):'<div class="empty">No stores yet.</div>';
+    const n=shops.filter(K.ok).length;
+    $('sub').textContent=shops.length+' stores'+(me&&me.label?' · '+me.label:'');
+    $('note').textContent=n<shops.length?'Some stores have no map position yet.':'Store pins are approximate (city level).';
+  }
+  async function paint(){ list(); view=await K.draw($('map'),{shops,me,interactive:true,onOpen:openStore}); }
+  $('list').onclick=e=>{
+    const a=e.target.closest('[data-open]'); if(a){e.preventDefault();return openStore(a.dataset.open);}
+    const r=e.target.closest('.row'); if(!r||!view)return;
+    const m=view.markers[String(r.dataset.u).toLowerCase()]; if(m){view.map.setView(m.getLatLng(),15);m.openPopup();window.scrollTo(0,0);}
+  };
+  $('exact').onclick=async()=>{
+    const b=$('exact'); b.disabled=true;
+    try{const g=await K.exactNow(); me={lat:g.lat,lng:g.lng,label:'Exact location'}; await paint();}
+    catch(e){$('note').textContent=e.message;}
+    b.disabled=false;
+  };
+  $('close').onclick=()=>{window.close();setTimeout(()=>{location.href='store/index.html';},150);};
+  (async function(){
+    await paint();
+    if(!me){me=await K.ensureIpGeo(); if(me)await paint();}
+    try{
+      const sb=window.supabase.createClient(window.KHATA_CFG.URL,window.KHATA_CFG.KEY,{auth:{storageKey:'sb-khata',persistSession:true,autoRefreshToken:false}});
+      const r=await sb.rpc('public_shops');
+      if(!r.error&&r.data){shops=r.data;localStorage.setItem('kh_shops_cache',JSON.stringify(shops));await paint();}
+    }catch(e){}
+  })();
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('service-worker.js').catch(()=>{});
+})();
+</script>
+</body>
+</html>

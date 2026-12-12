@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="google-site-verification" content="-ltNPwYE4RUW09k5kFxUJsuA8BBnrtmLqYiU-BaBodA" />
+<link rel="manifest" href="manifest.json" id="app-manifest-link">
+<meta name="theme-color" content="#ffffff" id="app-theme-color">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-title" content="My Khata">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Free Khata Book app to manage customer credit, accounts and your ledger with ease. 100% free online khata manager.">
+<title>Free Khata Book - Customer Credit & Ledger Manager</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+
+
+<script>(function(){try{var p=(new URLSearchParams(location.search).get('p')||'').replace(/[^a-zA-Z0-9]/g,'').slice(0,12);var d=JSON.parse(localStorage.getItem('khata-data'+(p?'-'+p:'')))||{};var c=d.customization||{};var m=c.mode||'light';if(m==='auto')m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',m);if(c.accent&&c.accent!=='auto'&&String(c.accent).toLowerCase()!=='#4aa8e8'){document.documentElement.style.setProperty('--accent',c.accent);document.documentElement.style.setProperty('--on-accent','#fff');}}catch(e){}})();</script>
+
+</head>
+<body>
+<div id="root" class="app">
+<div class="loading">Loading…</div><noscript>Please enable JavaScript.</noscript>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="cloud.js" data-app="shop.js"></script>
+<script src="orders.js"></script>
+</body>
+</html>

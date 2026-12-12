@@ -1,0 +1,1049 @@
+/* ===== Owner app (index.html) ===== */
+:root:where(:not(.kh-portal)){--paper:#F3E9D6;--paper-dark:#E9DBBE;--ink:#2B1B12;--ink-soft:#5B4636;--ledger-red:#8B2635;--ledger-red-soft:#B85C63;--paid-green:#3F6F52;--paid-green-soft:#6E9A7C;--gold:#B8863E;--gold-line:rgba(184,134,62,0.35);--amber:#B8860B;--blue:#3A5A8C;--card-shadow:0 2px 8px rgba(43,27,18,0.15),0 1px 2px rgba(43,27,18,0.08)}
+:where(html:where(:not(.kh-portal))) *{box-sizing:border-box}
+html:where(:not(.kh-portal)),:where(html:where(:not(.kh-portal))) body{margin:0;padding:0}
+:where(html:where(:not(.kh-portal))) body{text-align:left;direction:ltr;background:repeating-linear-gradient(180deg,transparent 0px,transparent 37px,var(--gold-line) 38px),var(--paper);color:var(--ink);font-family:'Inter',sans-serif;min-height:100vh;padding:0 0 60px 0}
+:where(html:where(:not(.kh-portal))) h1,:where(html:where(:not(.kh-portal))) h2,:where(html:where(:not(.kh-portal))) h3{font-family:'Inter',sans-serif;font-weight:800}
+:where(html:where(:not(.kh-portal))) .app{max-width:780px;margin:0 auto;padding:22px 16px 40px}
+:where(html:where(:not(.kh-portal))) header.top{display:flex;align-items:center;justify-content:space-between;border-bottom:3px double var(--ledger-red);padding-bottom:14px;margin-bottom:14px}
+:where(html:where(:not(.kh-portal))) header.top h1{font-size:24px;color:var(--ledger-red);margin:0;letter-spacing:0.3px}
+:where(html:where(:not(.kh-portal))) header.top .sub{font-size:12px;color:var(--ink-soft);margin-top:2px}
+:where(html:where(:not(.kh-portal))) .lock-btn{background:none;border:none;color:var(--ink-soft);font-size:20px;cursor:pointer;padding:6px}
+:where(html:where(:not(.kh-portal))) .tabs{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
+:where(html:where(:not(.kh-portal))) .tab-btn{flex:1;min-width:70px;padding:9px 6px;border-radius:10px;border:1px solid var(--gold-line);background:var(--paper-dark);color:var(--ink-soft);font-weight:600;font-size:13px;cursor:pointer}
+:where(html:where(:not(.kh-portal))) .tab-btn.active{background:var(--ledger-red);color:#fff;border-color:var(--ledger-red)}
+:where(html:where(:not(.kh-portal))) .grand-totals{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+:where(html:where(:not(.kh-portal))) .gt-card{flex:1;min-width:130px;background:var(--paper-dark);border:1px solid var(--gold-line);border-radius:10px;padding:12px 14px;box-shadow:var(--card-shadow)}
+:where(html:where(:not(.kh-portal))) .gt-card .label{font-size:11px;color:var(--ink-soft);margin-bottom:4px}
+:where(html:where(:not(.kh-portal))) .gt-card .value{font-size:20px;font-weight:700}
+:where(html:where(:not(.kh-portal))) .gt-card.red .value{color:var(--ledger-red)}
+:where(html:where(:not(.kh-portal))) .gt-card.green .value{color:var(--paid-green)}
+:where(html:where(:not(.kh-portal))) .gt-card.amber .value{color:var(--amber)}
+:where(html:where(:not(.kh-portal))) .gt-card.blue .value{color:var(--blue)}
+:where(html:where(:not(.kh-portal))) .filter-row{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+:where(html:where(:not(.kh-portal))) .chip-toggle{padding:8px 14px;border-radius:20px;border:1px solid var(--gold-line);background:transparent;color:var(--ink-soft);font-size:13px;font-weight:600;cursor:pointer}
+:where(html:where(:not(.kh-portal))) .chip-toggle.on{background:var(--ledger-red);color:#fff;border-color:var(--ledger-red)}
+:where(html:where(:not(.kh-portal))) .search-wrap{position:relative;margin-bottom:14px}
+:where(html:where(:not(.kh-portal))) .search-wrap input{width:100%;padding:12px 42px 12px 14px;border:1px solid var(--gold-line);border-radius:10px;font-size:15px;font-family:'Inter',sans-serif;background:#fff8ea;color:var(--ink);box-shadow:var(--card-shadow)}
+:where(html:where(:not(.kh-portal))) .search-wrap input:focus{outline:2px solid var(--ledger-red);outline-offset:1px}
+:where(html:where(:not(.kh-portal))) .search-wrap .search-icon{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:16px;color:var(--ink-soft);pointer-events:none}
+:where(html:where(:not(.kh-portal))) .no-results{text-align:center;padding:30px 20px;color:var(--ink-soft);font-size:14px}
+:where(html:where(:not(.kh-portal))) .add-btn{display:block;background:var(--ledger-red);color:#F3E9D6;border:none;padding:12px 18px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:var(--card-shadow);width:100%;margin-bottom:16px}
+:where(html:where(:not(.kh-portal))) .add-btn.secondary{background:var(--paid-green)}
+:where(html:where(:not(.kh-portal))) .add-btn.blue{background:var(--blue)}
+:where(html:where(:not(.kh-portal))) .add-btn:active{transform:translateY(1px)}
+:where(html:where(:not(.kh-portal))) .btn-row{display:flex;gap:10px}
+:where(html:where(:not(.kh-portal))) .btn-row .add-btn{flex:1}
+:where(html:where(:not(.kh-portal))) .cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:480px){
+:where(html:where(:not(.kh-portal))) .cards-grid{grid-template-columns:1fr}
+}
+:where(html:where(:not(.kh-portal))) .cust-card{background:#fff8ea;border:1px solid var(--gold-line);border-radius:12px;padding:14px;box-shadow:var(--card-shadow);cursor:pointer;display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden}
+:where(html:where(:not(.kh-portal))) .cust-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--gold)}
+:where(html:where(:not(.kh-portal))) .cust-card.defaulter::before{background:#7a1010}
+:where(html:where(:not(.kh-portal))) .cust-card.cleared::before{background:var(--paid-green)}
+:where(html:where(:not(.kh-portal))) .defaulter-badge{position:absolute;top:8px;right:8px;background:#7a1010;color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px;letter-spacing:0.3px}
+:where(html:where(:not(.kh-portal))) .cleared-badge{position:absolute;top:8px;right:8px;background:var(--paid-green);color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px;letter-spacing:0.3px}
+:where(html:where(:not(.kh-portal))) .cust-top{display:flex;align-items:center;gap:10px}
+:where(html:where(:not(.kh-portal))) .avatar{width:44px;height:44px;border-radius:50%;background:var(--ledger-red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;flex-shrink:0;overflow:hidden}
+:where(html:where(:not(.kh-portal))) .avatar img{width:100%;height:100%;object-fit:cover}
+:where(html:where(:not(.kh-portal))) .detail-header .avatar{cursor:pointer}
+:where(html:where(:not(.kh-portal))) .img-lightbox{position:fixed;inset:0;background:rgba(20,12,6,0.88);display:flex;align-items:center;justify-content:center;z-index:200;padding:24px}
+:where(html:where(:not(.kh-portal))) .img-lightbox img{max-width:100%;max-height:75vh;border-radius:12px;box-shadow:0 4px 24px rgba(0,0,0,0.5)}
+:where(html:where(:not(.kh-portal))) .img-lightbox .lb-close{position:absolute;top:16px;right:18px;background:rgba(255,255,255,0.15);color:#fff;border:none;font-size:20px;width:38px;height:38px;border-radius:50%;cursor:pointer}
+:where(html:where(:not(.kh-portal))) .img-lightbox .lb-content{display:flex;flex-direction:column;align-items:center;gap:16px;max-width:100%}
+:where(html:where(:not(.kh-portal))) .img-lightbox .lb-placeholder{width:180px;height:180px;border-radius:50%;background:var(--ledger-red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:700}
+:where(html:where(:not(.kh-portal))) .img-lightbox .lb-change-btn{background:var(--gold);color:#fff;border:none;padding:10px 20px;border-radius:20px;font-size:14px;font-weight:700;cursor:pointer}
+:where(html:where(:not(.kh-portal))) .cust-name{font-size:17px;font-weight:700}
+:where(html:where(:not(.kh-portal))) .cust-date{font-size:11px;color:var(--ink-soft)}
+:where(html:where(:not(.kh-portal))) .cust-balance-row{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed var(--gold-line);padding-top:8px;font-size:12px}
+:where(html:where(:not(.kh-portal))) .cust-balance-row .bal-val{font-size:16px;font-weight:700}
+:where(html:where(:not(.kh-portal))) .empty-state{text-align:center;padding:50px 20px;color:var(--ink-soft)}
+:where(html:where(:not(.kh-portal))) .empty-state .big{font-size:38px;margin-bottom:10px}
+:where(html:where(:not(.kh-portal))) .back-btn{background:none;border:none;color:var(--ledger-red);font-size:14px;font-weight:600;cursor:pointer;margin-bottom:10px;padding:6px 0}
+:where(html:where(:not(.kh-portal))) .detail-header{background:#fff8ea;border:1px solid var(--gold-line);border-radius:12px;padding:16px;margin-bottom:16px;box-shadow:var(--card-shadow)}
+:where(html:where(:not(.kh-portal))) .detail-header .cust-top{margin-bottom:10px;align-items:flex-start}
+:where(html:where(:not(.kh-portal))) .detail-header .cust-name{font-size:20px}
+:where(html:where(:not(.kh-portal))) .totals-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+:where(html:where(:not(.kh-portal))) .totals-row .pill{flex:1;min-width:95px;text-align:center;border-radius:8px;padding:8px;font-size:11px}
+:where(html:where(:not(.kh-portal))) .pill .v{font-size:15px;font-weight:700;display:block;margin-top:2px}
+:where(html:where(:not(.kh-portal))) .pill.red{background:rgba(139,38,53,0.1);color:var(--ledger-red)}
+:where(html:where(:not(.kh-portal))) .pill.green{background:rgba(63,111,82,0.1);color:var(--paid-green)}
+:where(html:where(:not(.kh-portal))) .pill.neutral{background:rgba(43,27,18,0.06);color:var(--ink-soft)}
+:where(html:where(:not(.kh-portal))) .defaulter-strip{margin-top:10px;background:#7a1010;color:#fff;font-size:12px;font-weight:600;padding:8px 10px;border-radius:8px;text-align:center}
+:where(html:where(:not(.kh-portal))) .action-row{display:flex;gap:10px;margin-bottom:18px}
+:where(html:where(:not(.kh-portal))) .action-row button{flex:1;padding:12px;border-radius:10px;border:none;font-size:14px;font-weight:700;cursor:pointer;box-shadow:var(--card-shadow)}
+:where(html:where(:not(.kh-portal))) .action-row .item-btn{background:var(--ledger-red);color:#fff}
+:where(html:where(:not(.kh-portal))) .action-row .pay-btn{background:var(--paid-green);color:#fff}
+:where(html:where(:not(.kh-portal))) .session-block{margin-bottom:18px}
+:where(html:where(:not(.kh-portal))) .session-date{font-size:12px;color:var(--ink-soft);border-bottom:1px solid var(--gold-line);padding-bottom:6px;margin-bottom:8px;display:flex;justify-content:space-between}
+:where(html:where(:not(.kh-portal))) .entry-line{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:#fff8ea;border:1px solid var(--gold-line);border-radius:8px;margin-bottom:6px;font-size:14px}
+:where(html:where(:not(.kh-portal))) .entry-line.item{border-left:4px solid var(--ledger-red)}
+:where(html:where(:not(.kh-portal))) .entry-line.payment{border-left:4px solid var(--paid-green)}
+:where(html:where(:not(.kh-portal))) .entry-desc .item-name{font-weight:600}
+:where(html:where(:not(.kh-portal))) .entry-desc .item-meta{font-size:12px;color:var(--ink-soft)}
+:where(html:where(:not(.kh-portal))) .entry-amt{font-weight:700;font-size:14px;white-space:nowrap}
+:where(html:where(:not(.kh-portal))) .entry-line.item .entry-amt{color:var(--ledger-red)}
+:where(html:where(:not(.kh-portal))) .entry-line.payment .entry-amt{color:var(--paid-green)}
+:where(html:where(:not(.kh-portal))) .stock-card{background:#fff8ea;border:1px solid var(--gold-line);border-radius:12px;padding:14px;box-shadow:var(--card-shadow);cursor:pointer;position:relative;overflow:hidden}
+:where(html:where(:not(.kh-portal))) .stock-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--paid-green)}
+:where(html:where(:not(.kh-portal))) .stock-card.restock::before{background:var(--amber)}
+:where(html:where(:not(.kh-portal))) .stock-card.fail::before{background:#7a1010}
+:where(html:where(:not(.kh-portal))) .stock-name{font-size:16px;font-weight:700;margin-bottom:4px}
+:where(html:where(:not(.kh-portal))) .stock-meta{font-size:12px;color:var(--ink-soft);margin-bottom:8px}
+:where(html:where(:not(.kh-portal))) .stock-badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px}
+:where(html:where(:not(.kh-portal))) .stock-badge.ok{background:rgba(63,111,82,0.12);color:var(--paid-green)}
+:where(html:where(:not(.kh-portal))) .stock-badge.restock{background:rgba(184,134,11,0.15);color:var(--amber)}
+:where(html:where(:not(.kh-portal))) .stock-badge.fail{background:rgba(122,16,16,0.12);color:#7a1010}
+:where(html:where(:not(.kh-portal))) .ledger-list{margin-bottom:18px}
+:where(html:where(:not(.kh-portal))) .ledger-line{display:flex;justify-content:space-between;align-items:center;padding:10px;background:#fff8ea;border:1px solid var(--gold-line);border-radius:8px;margin-bottom:6px;font-size:14px}
+:where(html:where(:not(.kh-portal))) .ledger-line .l-desc .l-name{font-weight:600}
+:where(html:where(:not(.kh-portal))) .ledger-line .l-desc .l-meta{font-size:11px;color:var(--ink-soft)}
+:where(html:where(:not(.kh-portal))) .ledger-line .l-amt{font-weight:700;font-size:14px}
+:where(html:where(:not(.kh-portal))) .cat-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;margin-right:6px}
+:where(html:where(:not(.kh-portal))) .cat-badge.personal{background:rgba(58,90,140,0.12);color:var(--blue)}
+:where(html:where(:not(.kh-portal))) .cat-badge.business{background:rgba(184,134,11,0.15);color:var(--amber)}
+:where(html:where(:not(.kh-portal))) .section-title{font-size:14px;font-weight:700;color:var(--ink-soft);margin:16px 0 8px}
+:where(html:where(:not(.kh-portal))) .modal-overlay{position:fixed;inset:0;background:rgba(43,27,18,0.5);display:flex;align-items:flex-end;justify-content:center;z-index:50}
+@media (min-width:600px){
+:where(html:where(:not(.kh-portal))) .modal-overlay{align-items:center}
+}
+:where(html:where(:not(.kh-portal))) .modal{background:var(--paper);width:100%;max-width:440px;border-radius:16px 16px 0 0;padding:20px;box-shadow:0 -4px 20px rgba(0,0,0,0.3);max-height:92vh;overflow-y:auto}
+@media (min-width:600px){
+:where(html:where(:not(.kh-portal))) .modal{border-radius:16px}
+}
+:where(html:where(:not(.kh-portal))) .modal h3{margin:0 0 14px;color:var(--ledger-red);font-size:19px}
+:where(html:where(:not(.kh-portal))) .field{margin-bottom:12px}
+:where(html:where(:not(.kh-portal))) .field label{display:block;font-size:12px;color:var(--ink-soft);margin-bottom:4px;font-weight:600}
+:where(html:where(:not(.kh-portal))) .field-row{display:flex;gap:8px;align-items:flex-end}
+:where(html:where(:not(.kh-portal))) .field-row .field{flex:1;margin-bottom:12px}
+:where(html:where(:not(.kh-portal))) .field input,:where(html:where(:not(.kh-portal))) .field select{width:100%;padding:11px;border:1px solid var(--gold-line);border-radius:8px;font-size:16px;font-family:'Inter',sans-serif;background:#fff8ea;color:var(--ink)}
+:where(html:where(:not(.kh-portal))) .field input:focus,:where(html:where(:not(.kh-portal))) .field select:focus{outline:2px solid var(--ledger-red);outline-offset:1px}
+:where(html:where(:not(.kh-portal))) .modal-actions{display:flex;gap:10px;margin-top:16px}
+:where(html:where(:not(.kh-portal))) .modal-actions button{flex:1;padding:12px;border-radius:8px;border:none;font-size:14px;font-weight:700;cursor:pointer}
+:where(html:where(:not(.kh-portal))) .modal-actions .cancel{background:transparent;color:var(--ink-soft);border:1px solid var(--gold-line)}
+:where(html:where(:not(.kh-portal))) .cz-preview{display:flex;align-items:center;gap:12px;padding:14px;border-radius:12px;border:1px solid var(--gold-line);margin-bottom:18px;box-shadow:var(--card-shadow);background:var(--paper);transition:background .2s ease}
+:where(html:where(:not(.kh-portal))) .cz-preview-icon{width:52px;height:52px;border-radius:14px;object-fit:cover;border:1px solid var(--gold-line);background:#fff8ea;flex-shrink:0}
+:where(html:where(:not(.kh-portal))) .cz-preview-text{min-width:0}
+:where(html:where(:not(.kh-portal))) .cz-preview-name{font-size:16px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:where(html:where(:not(.kh-portal))) .cz-preview-sub{font-size:11px;color:var(--ink-soft);margin-top:2px}
+:where(html:where(:not(.kh-portal))) .cz-section-label{font-size:11px;font-weight:800;letter-spacing:0.6px;text-transform:uppercase;color:var(--gold);margin:18px 0 8px}
+:where(html:where(:not(.kh-portal))) .cz-section-label:first-of-type{margin-top:0}
+:where(html:where(:not(.kh-portal))) .cz-icon-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+:where(html:where(:not(.kh-portal))) .cz-icon-remove{background:transparent;border:1px solid var(--gold-line);color:var(--ledger-red);font-size:12px;font-weight:700;padding:7px 10px;border-radius:8px;cursor:pointer}
+:where(html:where(:not(.kh-portal))) .cz-swatch{transition:transform .1s ease}
+:where(html:where(:not(.kh-portal))) .cz-swatch:active{transform:scale(0.9)}
+:where(html:where(:not(.kh-portal))) .modal-actions .cz-reset{background:transparent;color:var(--ink-soft);border:1px solid var(--gold-line);flex:0.8}
+:where(html:where(:not(.kh-portal))) .modal-actions .confirm{background:var(--ledger-red);color:#fff}
+:where(html:where(:not(.kh-portal))) .modal-actions .confirm.pay{background:var(--paid-green)}
+:where(html:where(:not(.kh-portal))) .modal-actions .confirm.stock{background:var(--paid-green)}
+:where(html:where(:not(.kh-portal))) .modal-actions .confirm.blue{background:var(--blue)}
+:where(html:where(:not(.kh-portal))) .calc-preview{text-align:center;font-size:13px;color:var(--ink-soft);margin-bottom:10px}
+:where(html:where(:not(.kh-portal))) .calc-preview b{color:var(--ledger-red);font-size:16px}
+:where(html:where(:not(.kh-portal))) .picker-search{width:100%;padding:11px;border:1px solid var(--gold-line);border-radius:8px;font-size:15px;background:#fff8ea;color:var(--ink);margin-bottom:10px}
+:where(html:where(:not(.kh-portal))) .picker-list{max-height:260px;overflow-y:auto;margin-bottom:10px}
+:where(html:where(:not(.kh-portal))) .picker-item{display:flex;justify-content:space-between;align-items:center;padding:10px;border:1px solid var(--gold-line);border-radius:8px;margin-bottom:6px;cursor:pointer;background:#fff8ea}
+:where(html:where(:not(.kh-portal))) .picker-item:hover{background:var(--paper-dark)}
+:where(html:where(:not(.kh-portal))) .picker-item .pn{font-weight:600;font-size:14px}
+:where(html:where(:not(.kh-portal))) .picker-item .pm{font-size:11px;color:var(--ink-soft)}
+:where(html:where(:not(.kh-portal))) .picker-empty{text-align:center;color:var(--ink-soft);font-size:13px;padding:16px}
+:where(html:where(:not(.kh-portal))) .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 20px;border-radius:20px;font-size:14px;z-index:100;box-shadow:0 4px 12px rgba(0,0,0,0.3)}
+:where(html:where(:not(.kh-portal))) .loading{text-align:center;padding:60px 20px;color:var(--ink-soft)}
+:where(html:where(:not(.kh-portal))) .auth-wrap{max-width:420px;margin:0 auto;padding:40px 20px;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+:where(html:where(:not(.kh-portal))) .auth-card{background:#fff8ea;border:1px solid var(--gold-line);border-radius:16px;padding:26px 22px;box-shadow:var(--card-shadow)}
+:where(html:where(:not(.kh-portal))) .auth-card h1{color:var(--ledger-red);font-size:24px;margin:0 0 4px;text-align:center}
+:where(html:where(:not(.kh-portal))) .auth-card .auth-sub{text-align:center;color:var(--ink-soft);font-size:13px;margin-bottom:22px}
+:where(html:where(:not(.kh-portal))) .auth-card .field{margin-bottom:14px}
+:where(html:where(:not(.kh-portal))) .auth-btn{width:100%;background:var(--ledger-red);color:#fff;border:none;padding:13px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;margin-top:6px}
+:where(html:where(:not(.kh-portal))) .auth-link{display:block;text-align:center;margin-top:14px;font-size:12px;color:var(--ink-soft);background:none;border:none;cursor:pointer;text-decoration:underline}
+:where(html:where(:not(.kh-portal))) .pin-dots{display:flex;justify-content:center;gap:12px;margin:18px 0}
+:where(html:where(:not(.kh-portal))) .pin-dots .dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--gold-line)}
+:where(html:where(:not(.kh-portal))) .pin-dots .dot.filled{background:var(--ledger-red);border-color:var(--ledger-red)}
+:where(html:where(:not(.kh-portal))) .paymethod-row{display:flex;gap:10px;margin-bottom:14px}
+:where(html:where(:not(.kh-portal))) .paymethod-opt{flex:1;text-align:center;padding:12px 8px;border-radius:10px;border:1px solid var(--gold-line);background:var(--paper-dark);color:var(--ink-soft);font-weight:700;font-size:13px;cursor:pointer}
+:where(html:where(:not(.kh-portal))) .paymethod-opt.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+:where(html:where(:not(.kh-portal))) .sub-badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:14px}
+:where(html:where(:not(.kh-portal))) .sub-badge.active{background:rgba(63,111,82,0.15);color:var(--paid-green)}
+:where(html:where(:not(.kh-portal))) .sub-badge.inactive{background:rgba(139,38,53,0.12);color:var(--ledger-red)}
+:where(html:where(:not(.kh-portal))) .plan-row{display:flex;gap:10px;margin-bottom:16px}
+:where(html:where(:not(.kh-portal))) .plan-card{flex:1;border:2px solid var(--gold-line);border-radius:12px;padding:16px 10px;text-align:center;background:#fff8ea;cursor:pointer;box-shadow:var(--card-shadow)}
+:where(html:where(:not(.kh-portal))) .plan-card.selected{border-color:var(--ledger-red);background:rgba(139,38,53,0.06)}
+:where(html:where(:not(.kh-portal))) .plan-card .plan-name{font-weight:700;font-size:14px;margin-bottom:6px}
+:where(html:where(:not(.kh-portal))) .plan-card .plan-price{font-size:20px;font-weight:800;color:var(--ledger-red)}
+:where(html:where(:not(.kh-portal))) .plan-card .plan-note{font-size:11px;color:var(--ink-soft);margin-top:4px}
+:where(html:where(:not(.kh-portal))) .pay-box{background:var(--paper-dark);border:1px dashed var(--gold-line);border-radius:10px;padding:14px;margin-bottom:16px;font-size:13px;line-height:1.6}
+:where(html:where(:not(.kh-portal))) .pay-box b{color:var(--ledger-red)}
+:where(html:where(:not(.kh-portal))) .wa-btn{display:block;width:100%;background:#25D366;color:#fff;border:none;padding:13px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;margin-bottom:16px;text-decoration:none;text-align:center}
+:root:where(:not(.kh-portal)){--accent:#4aa8e8;--bg:#ffffff;--card:#ffffff;--card2:#f2f2f2;--input:#f9f9f9;--ink:#333333;--ink-soft:#777777;--line:#e5e5e5;
+--paper:var(--bg);--paper-dark:var(--card2);--gold-line:var(--line);--gold:var(--accent);--blue:var(--accent);
+--ledger-red:#d64545;--paid-green:#2e9e63;--paid-green-soft:#6cc59a;--amber:#c27c0e;--card-shadow:0 2px 8px rgba(0,0,0,.06)}
+:root:where(:not(.kh-portal))[data-theme="dark"]{--bg:#111827;--card:#1f2937;--card2:#1f2937;--input:#111827;--ink:#f3f4f6;--ink-soft:#9ca3af;--line:#374151;--ledger-red:#f87171;--paid-green:#4ade80;--amber:#fbbf24;--card-shadow:0 3px 12px rgba(0,0,0,.3);color-scheme:dark}
+html:where(:not(.kh-portal)),:where(html:where(:not(.kh-portal))) body{background:var(--bg)}
+:where(html:where(:not(.kh-portal))) body{background:var(--bg)!important;background-image:none!important;color:var(--ink)}
+:where(html:where(:not(.kh-portal))) header.top{border-bottom:2px solid var(--line)}
+:where(html:where(:not(.kh-portal))) header.top h1{color:var(--ink);font-size:26px}
+:where(html:where(:not(.kh-portal))) .icons{display:flex;gap:8px}
+:where(html:where(:not(.kh-portal))) .icon-btn{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;transition:.2s;padding:0}
+:where(html:where(:not(.kh-portal))) .icon-btn:hover{background:var(--card2);transform:translateY(-2px)}
+:where(html:where(:not(.kh-portal))) .icon-btn:active{transform:scale(.92)}
+:where(html:where(:not(.kh-portal))) .icon-btn.pro{color:var(--accent);border-color:var(--accent)}
+:where(html:where(:not(.kh-portal))) .ic{display:inline-flex;vertical-align:-.2em}
+:where(html:where(:not(.kh-portal))) .ic svg{width:1.15em;height:1.15em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:where(html:where(:not(.kh-portal))) .tab-btn,:where(html:where(:not(.kh-portal))) .chip-toggle,:where(html:where(:not(.kh-portal))) .gt-card{background:var(--card2);color:var(--ink);border-color:var(--line)}
+:where(html:where(:not(.kh-portal))) .tab-btn.active,:where(html:where(:not(.kh-portal))) .chip-toggle.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+:where(html:where(:not(.kh-portal))) .add-btn{background:var(--accent);color:#fff;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+:where(html:where(:not(.kh-portal))) .add-btn.secondary{background:var(--paid-green)}
+:where(html:where(:not(.kh-portal))) .add-btn.blue{background:var(--accent)}
+:where(html:where(:not(.kh-portal))) .cust-card,:where(html:where(:not(.kh-portal))) .stock-card,:where(html:where(:not(.kh-portal))) .detail-header,:where(html:where(:not(.kh-portal))) .entry-line,:where(html:where(:not(.kh-portal))) .ledger-line,:where(html:where(:not(.kh-portal))) .ad-card,:where(html:where(:not(.kh-portal))) .plan-card,:where(html:where(:not(.kh-portal))) .auth-card,:where(html:where(:not(.kh-portal))) .picker-item{background:var(--card);border-color:var(--line)}
+:where(html:where(:not(.kh-portal))) .search-wrap input,:where(html:where(:not(.kh-portal))) .field input,:where(html:where(:not(.kh-portal))) .field select,:where(html:where(:not(.kh-portal))) .picker-search{background:var(--input);color:var(--ink);border-color:var(--line)}
+:where(html:where(:not(.kh-portal))) .field input:focus,:where(html:where(:not(.kh-portal))) .field select:focus,:where(html:where(:not(.kh-portal))) .search-wrap input:focus{outline-color:var(--accent)}
+:where(html:where(:not(.kh-portal))) .modal{background:var(--card);color:var(--ink)}
+:where(html:where(:not(.kh-portal))) .modal h3{color:var(--accent)}
+:where(html:where(:not(.kh-portal))) .modal-actions .confirm,:where(html:where(:not(.kh-portal))) .auth-btn{background:var(--accent)}
+:where(html:where(:not(.kh-portal))) .avatar{background:var(--accent)}
+:where(html:where(:not(.kh-portal))) .back-btn{color:var(--accent)}
+:where(html:where(:not(.kh-portal))) .auth-card h1{color:var(--accent)}
+:where(html:where(:not(.kh-portal))) .plan-card.selected{border-color:var(--accent);background:var(--card2)}
+:where(html:where(:not(.kh-portal))) .plan-card .plan-price{color:var(--accent)}
+:where(html:where(:not(.kh-portal))) .pin-dots .dot.filled{background:var(--accent);border-color:var(--accent)}
+:where(html:where(:not(.kh-portal))) .picker-item:hover{background:var(--card2)}
+:where(html:where(:not(.kh-portal))) .pay-box{background:var(--card2);border-color:var(--line)}
+:where(html:where(:not(.kh-portal))) .pay-box b{color:var(--accent)}
+:where(html:where(:not(.kh-portal))) .ad-card .ad-actions button{background:var(--card2);color:var(--ink-soft)}
+:where(html:where(:not(.kh-portal))) .toast{z-index:400}
+:where(html:where(:not(.kh-portal))) .plan-strip{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card2);margin-bottom:14px;cursor:pointer}
+:where(html:where(:not(.kh-portal))) .plan-strip.paid{border-color:var(--accent)}
+:where(html:where(:not(.kh-portal))) .plan-strip .ps-ic{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;flex-shrink:0}
+:where(html:where(:not(.kh-portal))) .plan-strip .ps-t{font-weight:800;font-size:14px}
+:where(html:where(:not(.kh-portal))) .plan-strip .ps-s{font-size:12px;color:var(--ink-soft);margin-top:2px}
+:where(html:where(:not(.kh-portal))) .plan-strip .ps-bar{height:6px;border-radius:6px;background:var(--line);margin-top:6px;overflow:hidden}
+:where(html:where(:not(.kh-portal))) .plan-strip .ps-bar i{display:block;height:100%;background:var(--accent)}
+:where(html:where(:not(.kh-portal))) .plan-strip .ps-go{margin-left:auto;font-size:12px;font-weight:800;color:var(--accent);white-space:nowrap}
+:where(html:where(:not(.kh-portal))) .set-h{display:flex;align-items:center;gap:8px;margin:4px 0 2px;font-size:22px}
+:where(html:where(:not(.kh-portal))) .set-crumb{font-size:11px;color:var(--ink-soft);margin-bottom:14px}
+:where(html:where(:not(.kh-portal))) .set-list{display:flex;flex-direction:column;gap:8px}
+:where(html:where(:not(.kh-portal))) .set-row{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+:where(html:where(:not(.kh-portal))) .set-row.tap{cursor:pointer}
+:where(html:where(:not(.kh-portal))) .set-row.tap:active{transform:scale(.99)}
+:where(html:where(:not(.kh-portal))) .set-ic{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--card2);color:var(--accent);flex-shrink:0}
+:where(html:where(:not(.kh-portal))) .set-tx{flex:1;min-width:0}
+:where(html:where(:not(.kh-portal))) .set-t{font-weight:700;font-size:14px}
+:where(html:where(:not(.kh-portal))) .set-d{font-size:12px;color:var(--ink-soft);margin-top:2px}
+:where(html:where(:not(.kh-portal))) .set-val{font-size:12px;color:var(--ink-soft);font-weight:700;max-width:45%;word-break:break-word;text-align:right}
+:where(html:where(:not(.kh-portal))) .set-tag{font-size:10px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--accent);color:#fff;margin-left:6px}
+:where(html:where(:not(.kh-portal))) .sel-ic{color:var(--accent)}
+:where(html:where(:not(.kh-portal))) .set-note{padding:12px;border:1px dashed var(--line);border-radius:12px;font-size:13px;line-height:1.5;color:var(--ink-soft);margin-bottom:12px}
+:where(html:where(:not(.kh-portal))) .set-note.warn{border-color:var(--accent);color:var(--ink)}
+:where(html:where(:not(.kh-portal))) .sw{width:46px;height:26px;border-radius:99px;border:0;background:var(--line);position:relative;cursor:pointer;flex-shrink:0;padding:0}
+:where(html:where(:not(.kh-portal))) .sw i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+:where(html:where(:not(.kh-portal))) .sw.on{background:var(--accent)}
+:where(html:where(:not(.kh-portal))) .sw.on i{left:23px}
+:where(html:where(:not(.kh-portal))) .sw-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}
+:where(html:where(:not(.kh-portal))) .sw-c{aspect-ratio:1;border-radius:12px;border:2px solid transparent;cursor:pointer}
+:where(html:where(:not(.kh-portal))) .sw-c.sel{outline:3px solid var(--ink);outline-offset:2px}
+:where(html:where(:not(.kh-portal))) .qr-wrap{display:inline-block;padding:8px;background:#fff;border-radius:12px;border:1px solid var(--line)}
+:where(html:where(:not(.kh-portal))) .qr-wrap img{display:block;width:180px;height:180px}
+:where(html:where(:not(.kh-portal))) .ad-pop-item{padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:var(--card2)}
+:where(html:where(:not(.kh-portal))) .ad-pop-item .add-btn{margin:8px 0 0;padding:9px}
+:root:where(:not(.kh-portal)){--accent:#111;--on-accent:#fff;--ledger-red:#111;--paid-green:#111;--amber:#111;--ledger-red-soft:#555;--paid-green-soft:#555;--bg:#fff;--card:#fff;--card2:#f4f4f5;--input:#fafafa;--ink:#111;--ink-soft:#666;--line:#e4e4e7;--card-shadow:0 1px 3px rgba(0,0,0,.06),0 6px 16px rgba(0,0,0,.04)}
+:root:where(:not(.kh-portal))[data-theme="dark"]{--accent:#fff;--on-accent:#111;--ledger-red:#fff;--paid-green:#fff;--amber:#fff;--ledger-red-soft:#bbb;--paid-green-soft:#bbb;--bg:#0d0d0f;--card:#161618;--card2:#1e1e21;--input:#0d0d0f;--ink:#fff;--ink-soft:#a1a1aa;--line:#2e2e33;--card-shadow:0 1px 3px rgba(0,0,0,.4),0 8px 20px rgba(0,0,0,.3)}
+:where(html:where(:not(.kh-portal))) body{-webkit-font-smoothing:antialiased;letter-spacing:.1px}
+:where(html:where(:not(.kh-portal))) .app{max-width:820px}
+:where(html:where(:not(.kh-portal))) *{transition:background-color .15s,border-color .15s,color .15s}
+:where(html:where(:not(.kh-portal))) :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+:where(html:where(:not(.kh-portal))) .add-btn,:where(html:where(:not(.kh-portal))) .add-btn.blue,:where(html:where(:not(.kh-portal))) .tab-btn.active,:where(html:where(:not(.kh-portal))) .chip-toggle.on,:where(html:where(:not(.kh-portal))) .avatar,:where(html:where(:not(.kh-portal))) .modal-actions .confirm,:where(html:where(:not(.kh-portal))) .modal-actions .confirm.blue,:where(html:where(:not(.kh-portal))) .auth-btn,:where(html:where(:not(.kh-portal))) .paymethod-opt.on,:where(html:where(:not(.kh-portal))) .plan-strip .ps-ic,:where(html:where(:not(.kh-portal))) .set-tag,:where(html:where(:not(.kh-portal))) .action-row .item-btn,:where(html:where(:not(.kh-portal))) .img-lightbox .lb-change-btn,:where(html:where(:not(.kh-portal))) .img-lightbox .lb-placeholder,:where(html:where(:not(.kh-portal))) .ad-card .ad-actions .ad-open,:where(html:where(:not(.kh-portal))) .defaulter-badge{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+:where(html:where(:not(.kh-portal))) .add-btn.secondary,:where(html:where(:not(.kh-portal))) .modal-actions .confirm.pay,:where(html:where(:not(.kh-portal))) .modal-actions .confirm.stock,:where(html:where(:not(.kh-portal))) .action-row .pay-btn{background:transparent;color:var(--ink);border:1.5px solid var(--ink);box-shadow:none}
+:where(html:where(:not(.kh-portal))) .add-btn,:where(html:where(:not(.kh-portal))) .action-row button,:where(html:where(:not(.kh-portal))) .auth-btn,:where(html:where(:not(.kh-portal))) .modal-actions button{transition:transform .12s,box-shadow .15s,opacity .15s,background-color .15s}
+:where(html:where(:not(.kh-portal))) .add-btn:hover,:where(html:where(:not(.kh-portal))) .action-row button:hover,:where(html:where(:not(.kh-portal))) .auth-btn:hover,:where(html:where(:not(.kh-portal))) .modal-actions .confirm:hover{opacity:.9;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+:where(html:where(:not(.kh-portal))) .add-btn.secondary:hover,:where(html:where(:not(.kh-portal))) .action-row .pay-btn:hover{background:var(--card2);opacity:1}
+:where(html:where(:not(.kh-portal))) .sw.on i{background:var(--on-accent)}
+:where(html:where(:not(.kh-portal))) .defaulter-strip{background:var(--ink)!important;color:var(--bg)!important}
+:where(html:where(:not(.kh-portal))) .cleared-badge{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+:where(html:where(:not(.kh-portal))) .cust-card::before,:where(html:where(:not(.kh-portal))) .stock-card::before{background:var(--line)}
+:where(html:where(:not(.kh-portal))) .cust-card.cleared::before,:where(html:where(:not(.kh-portal))) .stock-card.restock::before{background:var(--ink-soft)}
+:where(html:where(:not(.kh-portal))) .cust-card.defaulter::before,:where(html:where(:not(.kh-portal))) .stock-card.fail::before{background:var(--ink)}
+:where(html:where(:not(.kh-portal))) .pill.red,:where(html:where(:not(.kh-portal))) .pill.green,:where(html:where(:not(.kh-portal))) .pill.neutral{background:var(--card2);color:var(--ink)}
+:where(html:where(:not(.kh-portal))) .stock-badge.ok,:where(html:where(:not(.kh-portal))) .stock-badge.restock,:where(html:where(:not(.kh-portal))) .cat-badge.personal,:where(html:where(:not(.kh-portal))) .cat-badge.business,:where(html:where(:not(.kh-portal))) .sub-badge.active,:where(html:where(:not(.kh-portal))) .sub-badge.inactive,:where(html:where(:not(.kh-portal))) .ad-status.pending,:where(html:where(:not(.kh-portal))) .ad-status.approved,:where(html:where(:not(.kh-portal))) .ad-status.rejected,:where(html:where(:not(.kh-portal))) .ad-err{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+:where(html:where(:not(.kh-portal))) .stock-badge.fail{background:var(--ink);color:var(--bg)}
+:where(html:where(:not(.kh-portal))) .toast{background:var(--ink);color:var(--bg)}
+:where(html:where(:not(.kh-portal))) .ad-actions button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:where(html:where(:not(.kh-portal))) .cust-card,:where(html:where(:not(.kh-portal))) .stock-card,:where(html:where(:not(.kh-portal))) .gt-card,:where(html:where(:not(.kh-portal))) .entry-line,:where(html:where(:not(.kh-portal))) .ledger-line,:where(html:where(:not(.kh-portal))) .ad-card,:where(html:where(:not(.kh-portal))) .set-row{transition:transform .15s,box-shadow .15s,border-color .15s}
+:where(html:where(:not(.kh-portal))) .cust-card:hover,:where(html:where(:not(.kh-portal))) .stock-card:hover,:where(html:where(:not(.kh-portal))) .ad-card:hover{transform:translateY(-2px);border-color:var(--ink-soft);box-shadow:0 10px 24px rgba(0,0,0,.12)}
+:where(html:where(:not(.kh-portal))) .set-row.tap:hover,:where(html:where(:not(.kh-portal))) .picker-item:hover{border-color:var(--ink-soft);background:var(--card2)}
+:where(html:where(:not(.kh-portal))) .tab-btn:hover,:where(html:where(:not(.kh-portal))) .chip-toggle:hover{border-color:var(--ink-soft)}
+:where(html:where(:not(.kh-portal))) .tabs{background:var(--card2);padding:4px;border-radius:12px;border:1px solid var(--line);gap:4px}
+:where(html:where(:not(.kh-portal))) .tab-btn{border:0;background:transparent;border-radius:9px}
+:where(html:where(:not(.kh-portal))) .tab-btn.active{box-shadow:0 2px 8px rgba(0,0,0,.2)}
+:where(html:where(:not(.kh-portal))) header.top{padding:4px 0 14px;border-bottom:1px solid var(--line)}
+:where(html:where(:not(.kh-portal))) header.top .top-l{display:flex;align-items:center;gap:12px;min-width:0}
+:where(html:where(:not(.kh-portal))) header.top h1{font-size:22px}
+:where(html:where(:not(.kh-portal))) .icon-btn{border-radius:12px}
+:where(html:where(:not(.kh-portal))) .icon-btn.wa,:where(html:where(:not(.kh-portal))) #cust-wa-btn{color:#25D366}
+:where(html:where(:not(.kh-portal))) .icon-btn.wa{border-color:rgba(37,211,102,.5)}
+:where(html:where(:not(.kh-portal))) #cust-wa-btn{padding:6px 8px}
+:where(html:where(:not(.kh-portal))) .auth-card .ic,:where(html:where(:not(.kh-portal))) .modal h3 .ic,:where(html:where(:not(.kh-portal))) .auth-card h1 .ic{display:none!important}
+@media (hover:hover){
+:where(html:where(:not(.kh-portal))) [data-tip]{position:relative}
+:where(html:where(:not(.kh-portal))) [data-tip]::after{content:attr(data-tip);position:absolute;left:50%;top:calc(100% + 9px);transform:translate(-50%,-4px);background:var(--ink);color:var(--bg);font:600 11.5px/1 Inter,sans-serif;letter-spacing:.2px;padding:8px 11px;border-radius:8px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s,transform .15s;z-index:500;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+:where(html:where(:not(.kh-portal))) [data-tip]::before{content:"";position:absolute;left:50%;top:calc(100% + 4px);width:9px;height:9px;background:var(--ink);transform:translate(-50%,-4px) rotate(45deg);opacity:0;transition:opacity .15s,transform .15s;pointer-events:none;z-index:499}
+:where(html:where(:not(.kh-portal))) [data-tip]:hover::after,:where(html:where(:not(.kh-portal))) [data-tip]:hover::before{opacity:1;transition-delay:.4s}
+:where(html:where(:not(.kh-portal))) [data-tip]:hover::after{transform:translate(-50%,0)}
+:where(html:where(:not(.kh-portal))) [data-tip]:hover::before{transform:translate(-50%,0) rotate(45deg)}
+:where(html:where(:not(.kh-portal))) .icons [data-tip]::after{left:auto;right:0;transform:translate(0,-4px)}
+:where(html:where(:not(.kh-portal))) .icons [data-tip]:hover::after{transform:translate(0,0)}
+:where(html:where(:not(.kh-portal))) .top-l [data-tip]::after{left:0;transform:translate(0,-4px)}
+:where(html:where(:not(.kh-portal))) .top-l [data-tip]:hover::after{transform:translate(0,0)}
+:where(html:where(:not(.kh-portal))) .tabs .tab-btn:last-child::after{left:auto;right:0;transform:translate(0,-4px)}
+:where(html:where(:not(.kh-portal))) .tabs .tab-btn:last-child:hover::after{transform:translate(0,0)}
+}
+:where(html:where(:not(.kh-portal))) .kbd{font:700 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;padding:6px 10px;border:1px solid var(--line);border-bottom-width:3px;border-radius:7px;background:var(--card2);color:var(--ink);white-space:nowrap}
+:where(html:where(:not(.kh-portal))) .set-prof{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card2);margin-bottom:6px;cursor:pointer}
+:where(html:where(:not(.kh-portal))) .set-av{width:54px;height:54px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;flex-shrink:0}
+:where(html:where(:not(.kh-portal))) .set-pi{flex:1;min-width:0}
+:where(html:where(:not(.kh-portal))) .set-pn{font-weight:800;font-size:16px}
+:where(html:where(:not(.kh-portal))) .set-ps{font-size:12px;color:var(--ink-soft);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:where(html:where(:not(.kh-portal))) .set-plan{font-size:11px;font-weight:800;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--ink-soft)}
+:where(html:where(:not(.kh-portal))) .set-plan.pro{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+:where(html:where(:not(.kh-portal))) .set-sec{font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--ink-soft);margin:18px 4px 8px}
+:where(html:where(:not(.kh-portal))) .set-row{padding:13px 14px}
+:where(html:where(:not(.kh-portal))) .set-ic{border-radius:11px}
+:where(html:where(:not(.kh-portal))) .ad-card{gap:8px;border-radius:14px}
+:where(html:where(:not(.kh-portal))) .ad-img{width:100%;max-height:180px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:var(--card2)}
+:where(html:where(:not(.kh-portal))) .ad-pop-item .ad-img{margin:6px 0}
+:where(html:where(:not(.kh-portal))) .ad-card .ad-actions{align-items:center;flex-wrap:wrap}
+:where(html:where(:not(.kh-portal))) .ad-actions .ad-like,:where(html:where(:not(.kh-portal))) .ad-actions .ad-rep{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:7px 13px;font-size:12.5px;font-weight:700;background:transparent;color:var(--ink-soft);border:1px solid var(--line);transition:all .15s}
+:where(html:where(:not(.kh-portal))) .ad-actions .ad-like b,:where(html:where(:not(.kh-portal))) .ad-actions .ad-rep b{color:var(--ink)}
+:where(html:where(:not(.kh-portal))) .ad-actions .ad-like .vl,:where(html:where(:not(.kh-portal))) .ad-actions .ad-rep .vl{font-weight:600}
+:where(html:where(:not(.kh-portal))) .ad-actions .ad-like:hover:not(:disabled),:where(html:where(:not(.kh-portal))) .ad-actions .ad-rep:hover:not(:disabled){border-color:var(--ink);color:var(--ink);transform:translateY(-1px)}
+:where(html:where(:not(.kh-portal))) .ad-actions .ad-like.on,:where(html:where(:not(.kh-portal))) .ad-actions .ad-rep.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+:where(html:where(:not(.kh-portal))) .ad-actions .ad-like.on b,:where(html:where(:not(.kh-portal))) .ad-actions .ad-rep.on b{color:var(--bg)}
+:where(html:where(:not(.kh-portal))) .ad-actions .ad-open{border-radius:99px;padding:8px 14px}
+:root:where(:not(.kh-portal)){--hov:#e6e6e9}
+:root:where(:not(.kh-portal))[data-theme="dark"]{--hov:#2c2c31}
+:where(html:where(:not(.kh-portal))) .add-btn.secondary,:where(html:where(:not(.kh-portal))) .modal-actions .confirm.pay,:where(html:where(:not(.kh-portal))) .modal-actions .confirm.stock,:where(html:where(:not(.kh-portal))) .action-row .pay-btn{background:var(--accent);color:var(--on-accent);border:0;box-shadow:none}
+:where(html:where(:not(.kh-portal))) .add-btn.secondary:hover,:where(html:where(:not(.kh-portal))) .action-row .pay-btn:hover{background:var(--accent);opacity:.9}
+:where(html:where(:not(.kh-portal))) .modal-actions .cancel,:where(html:where(:not(.kh-portal))) .modal-actions .cz-reset,:where(html:where(:not(.kh-portal))) .cz-icon-remove{background:var(--card2);color:var(--ink);border:0}
+:where(html:where(:not(.kh-portal))) .modal-actions .cancel:hover{background:var(--hov)}
+:where(html:where(:not(.kh-portal))) .cust-card,:where(html:where(:not(.kh-portal))) .stock-card,:where(html:where(:not(.kh-portal))) .detail-header,:where(html:where(:not(.kh-portal))) .entry-line,:where(html:where(:not(.kh-portal))) .ledger-line,:where(html:where(:not(.kh-portal))) .ad-card,:where(html:where(:not(.kh-portal))) .plan-card,:where(html:where(:not(.kh-portal))) .picker-item,:where(html:where(:not(.kh-portal))) .gt-card,:where(html:where(:not(.kh-portal))) .set-row,:where(html:where(:not(.kh-portal))) .set-prof,:where(html:where(:not(.kh-portal))) .pay-box,:where(html:where(:not(.kh-portal))) .ad-pop-item,:where(html:where(:not(.kh-portal))) .set-note,:where(html:where(:not(.kh-portal))) .auth-card{background:var(--card2);border:1px solid transparent}
+:where(html:where(:not(.kh-portal))) .set-note,:where(html:where(:not(.kh-portal))) .set-note.warn{border:0}
+:where(html:where(:not(.kh-portal))) .qr-wrap{border:0;background:#fff}
+:where(html:where(:not(.kh-portal))) .cust-card:hover,:where(html:where(:not(.kh-portal))) .stock-card:hover,:where(html:where(:not(.kh-portal))) .ad-card:hover,:where(html:where(:not(.kh-portal))) .entry-line:hover,:where(html:where(:not(.kh-portal))) .ledger-line:hover,:where(html:where(:not(.kh-portal))) .set-row.tap:hover,:where(html:where(:not(.kh-portal))) .picker-item:hover,:where(html:where(:not(.kh-portal))) .set-prof:hover,:where(html:where(:not(.kh-portal))) .plan-card:hover{background:var(--hov);border-color:transparent;box-shadow:none}
+:where(html:where(:not(.kh-portal))) .cust-card:hover,:where(html:where(:not(.kh-portal))) .stock-card:hover,:where(html:where(:not(.kh-portal))) .ad-card:hover{transform:translateY(-1px)}
+:where(html:where(:not(.kh-portal))) .tab-btn,:where(html:where(:not(.kh-portal))) .chip-toggle,:where(html:where(:not(.kh-portal))) .paymethod-opt{border-color:transparent}
+:where(html:where(:not(.kh-portal))) .chip-toggle,:where(html:where(:not(.kh-portal))) .paymethod-opt{background:var(--card2);color:var(--ink)}
+:where(html:where(:not(.kh-portal))) .tab-btn:hover,:where(html:where(:not(.kh-portal))) .chip-toggle:hover,:where(html:where(:not(.kh-portal))) .paymethod-opt:hover{background:var(--hov);border-color:transparent}
+:where(html:where(:not(.kh-portal))) .tab-btn.active,:where(html:where(:not(.kh-portal))) .chip-toggle.on,:where(html:where(:not(.kh-portal))) .paymethod-opt.on,:where(html:where(:not(.kh-portal))) .tab-btn.active:hover,:where(html:where(:not(.kh-portal))) .chip-toggle.on:hover,:where(html:where(:not(.kh-portal))) .paymethod-opt.on:hover{background:var(--accent);color:var(--on-accent)}
+:where(html:where(:not(.kh-portal))) .tabs{border:0}
+:where(html:where(:not(.kh-portal))) header.top{border-bottom:0;padding-bottom:8px}
+:where(html:where(:not(.kh-portal))) .icon-btn{border:0;background:transparent}
+:where(html:where(:not(.kh-portal))) .icon-btn:hover{background:var(--hov);transform:none}
+:where(html:where(:not(.kh-portal))) .lock-btn:hover{background:var(--hov);border-radius:10px}
+:where(html:where(:not(.kh-portal))) .plan-card.selected{background:var(--accent);color:var(--on-accent);border-color:transparent}
+:where(html:where(:not(.kh-portal))) .plan-card.selected .plan-name,:where(html:where(:not(.kh-portal))) .plan-card.selected .plan-price,:where(html:where(:not(.kh-portal))) .plan-card.selected .plan-note{color:var(--on-accent)}
+:where(html:where(:not(.kh-portal))) .stock-badge.ok,:where(html:where(:not(.kh-portal))) .stock-badge.restock,:where(html:where(:not(.kh-portal))) .stock-badge.fail,:where(html:where(:not(.kh-portal))) .cat-badge.personal,:where(html:where(:not(.kh-portal))) .cat-badge.business,:where(html:where(:not(.kh-portal))) .sub-badge.active,:where(html:where(:not(.kh-portal))) .sub-badge.inactive,:where(html:where(:not(.kh-portal))) .ad-status.pending,:where(html:where(:not(.kh-portal))) .ad-status.approved,:where(html:where(:not(.kh-portal))) .ad-status.rejected,:where(html:where(:not(.kh-portal))) .ad-err,:where(html:where(:not(.kh-portal))) .set-plan{border:0}
+:where(html:where(:not(.kh-portal))) .set-plan{background:var(--hov)}
+:where(html:where(:not(.kh-portal))) .cleared-badge{background:var(--hov);border:0}
+:where(html:where(:not(.kh-portal))) .set-ic{background:var(--bg)}
+:where(html:where(:not(.kh-portal))) .set-row{padding:13px 14px;border-radius:12px}
+:where(html:where(:not(.kh-portal))) .kbd{border-color:var(--hov)}
+:where(html:where(:not(.kh-portal))) .ad-actions .ad-like,:where(html:where(:not(.kh-portal))) .ad-actions .ad-rep{border:0;background:var(--bg)}
+:where(html:where(:not(.kh-portal))) .ad-actions .ad-like:hover:not(:disabled),:where(html:where(:not(.kh-portal))) .ad-actions .ad-rep:hover:not(:disabled){background:var(--hov)}
+:where(html:where(:not(.kh-portal))) .ad-actions .ad-like.on,:where(html:where(:not(.kh-portal))) .ad-actions .ad-rep.on{background:var(--accent);color:var(--on-accent)}
+:where(html:where(:not(.kh-portal))) .ad-actions .ad-like.on b,:where(html:where(:not(.kh-portal))) .ad-actions .ad-rep.on b{color:var(--on-accent)}
+:where(html:where(:not(.kh-portal))) .ad-img{border:0}
+:where(html:where(:not(.kh-portal))) .name-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+:where(html:where(:not(.kh-portal))) .name-row h1{margin:0}
+:where(html:where(:not(.kh-portal))) .plan-badge{display:inline-flex;align-items:center;gap:5px;border:0;border-radius:99px;padding:6px 12px;font:800 12px/1 Inter,sans-serif;cursor:pointer;transition:transform .12s,filter .15s}
+:where(html:where(:not(.kh-portal))) .plan-badge .ic svg{width:14px;height:14px}
+:where(html:where(:not(.kh-portal))) .plan-badge.free{background:#38bdf8;color:#04283d}
+:where(html:where(:not(.kh-portal))) .plan-badge.pro{background:var(--accent);color:var(--on-accent)}
+:where(html:where(:not(.kh-portal))) .plan-badge:hover{filter:brightness(.94);transform:translateY(-1px)}
+:where(html:where(:not(.kh-portal))) .wa-img{display:block;border-radius:8px}
+:where(html:where(:not(.kh-portal))) .wa-img-btn{background:transparent;border:0;border-radius:12px;width:46px;height:46px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+:where(html:where(:not(.kh-portal))) .wa-img-btn:hover{background:var(--hov)}
+:where(html:where(:not(.kh-portal))) #cust-wa-btn{padding:6px 8px;line-height:0}
+:where(html:where(:not(.kh-portal))) .sub-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px}
+:where(html:where(:not(.kh-portal))) .link-btn{background:none;border:0;color:var(--ink);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:0}
+:where(html:where(:not(.kh-portal))) .gt-card.mono-amt .value{color:#000!important}
+[data-theme="dark"]:where(:not(.kh-portal)) .gt-card.mono-amt .value{color:#fff!important}
+:where(html:where(:not(.kh-portal))) .wa-img{display:block;border-radius:0;overflow:visible}
+:where(html:where(:not(.kh-portal))) .wa-img-btn{overflow:visible}
+:where(html:where(:not(.kh-portal))) #cust-wa-btn{padding:6px;line-height:0;overflow:visible}
+:where(html:where(:not(.kh-portal))) .plan-badge,:where(html:where(:not(.kh-portal))) .set-plan,:where(html:where(:not(.kh-portal))) .plan-badge .ic,:where(html:where(:not(.kh-portal))) .set-plan .ic{color:#fff!important}
+:where(html:where(:not(.kh-portal))) .plan-badge.free,:where(html:where(:not(.kh-portal))) .set-plan:not(.pro){background:#6366f1!important;border:0!important}
+:where(html:where(:not(.kh-portal))) .plan-badge.pro,:where(html:where(:not(.kh-portal))) .set-plan.pro{background:linear-gradient(135deg,#f59e0b,#ea580c)!important;border:0!important}
+:where(html:where(:not(.kh-portal))) .plan-badge svg{stroke:#fff}
+:where(html:where(:not(.kh-portal))) .ad-card{padding:16px;gap:10px;border-radius:18px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+:where(html:where(:not(.kh-portal))) .ad-top{display:flex;align-items:center;gap:12px}
+:where(html:where(:not(.kh-portal))) .ad-meta{min-width:0;flex:1}
+:where(html:where(:not(.kh-portal))) .ad-dp{position:relative;width:54px;height:54px;border-radius:50%;flex-shrink:0;overflow:hidden;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px var(--card2),0 0 0 4px var(--line)}
+:where(html:where(:not(.kh-portal))) .ad-dp-l{font-weight:800;font-size:22px}
+:where(html:where(:not(.kh-portal))) .ad-dp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff;padding:8px;box-sizing:border-box}
+:where(html:where(:not(.kh-portal))) .ad-top .ad-head{font-size:16px;font-weight:800;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:where(html:where(:not(.kh-portal))) .ad-top .ad-link{font-size:12px;opacity:.65;margin:2px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:where(html:where(:not(.kh-portal))) .ad-card .ad-detail{font-size:13.5px;line-height:1.5}
+:where(html:where(:not(.kh-portal))) .ad-card .ad-comment{display:inline-block;align-self:flex-start;background:var(--hov);border-radius:99px;padding:5px 12px;font-size:12px}
+:where(html:where(:not(.kh-portal))) .set-av{overflow:hidden}
+:where(html:where(:not(.kh-portal))) .set-av img,:where(html:where(:not(.kh-portal))) .hdr-av{width:100%;height:100%;object-fit:cover;display:block}
+:where(html:where(:not(.kh-portal))) .hdr-av{width:42px;height:42px;border-radius:50%;flex-shrink:0;background:var(--card2)}
+:where(html:where(:not(.kh-portal))) .set-av.big{width:96px;height:96px;font-size:38px}
+:where(html:where(:not(.kh-portal))) .prof-photo{display:flex;flex-direction:column;align-items:center;gap:14px;margin-bottom:18px}
+:where(html:where(:not(.kh-portal))) .prof-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:100%}
+:where(html:where(:not(.kh-portal))) .prof-btns .add-btn{width:auto;flex:1;min-width:140px;margin:0}
+:where(html:where(:not(.kh-portal))) .set-blk{padding:13px 14px;border-radius:12px;background:var(--card2)}
+:where(html:where(:not(.kh-portal))) .set-blk .set-t{margin-bottom:10px}
+:where(html:where(:not(.kh-portal))) .set-blk .sw-grid{margin-bottom:0}
+:where(html:where(:not(.kh-portal))) .seg{display:flex;gap:6px;background:var(--bg);padding:4px;border-radius:12px}
+:where(html:where(:not(.kh-portal))) .seg-b{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:0;background:transparent;color:var(--ink);font:700 13px Inter,sans-serif;padding:10px 6px;border-radius:9px;cursor:pointer}
+:where(html:where(:not(.kh-portal))) .seg-b:hover{background:var(--hov)}
+:where(html:where(:not(.kh-portal))) .seg-b.on,:where(html:where(:not(.kh-portal))) .seg-b.on:hover{background:var(--accent);color:var(--on-accent)}
+:where(html:where(:not(.kh-portal))) .set-sec+.set-list{margin-bottom:4px}
+:where(html:where(:not(.kh-portal))) #set-q{padding-left:14px}
+:where(html:where(:not(.kh-portal))) .ad-top-row{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+:where(html:where(:not(.kh-portal))) .ad-top-row .icon-btn{flex-shrink:0;background:var(--card2)}
+:where(html:where(:not(.kh-portal))) .ad-sort{display:inline-flex;gap:6px;margin-left:auto}
+:where(html:where(:not(.kh-portal))) .ad-sort .chip-toggle{padding:8px 12px}
+:where(html:where(:not(.kh-portal))) .ad-err{display:flex;justify-content:space-between;align-items:center;gap:10px}
+:where(html:where(:not(.kh-portal))) .ad-share{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:36px;height:34px;border:0;border-radius:99px;background:var(--bg);color:var(--ink-soft);cursor:pointer;padding:0}
+:where(html:where(:not(.kh-portal))) .ad-share:hover{background:var(--hov);color:var(--ink)}
+:where(html:where(:not(.kh-portal))) .ad-skel{height:150px;border-radius:18px;background:linear-gradient(100deg,var(--card2) 30%,var(--hov) 50%,var(--card2) 70%);background-size:200% 100%;animation:adsk 1.2s linear infinite}
+@keyframes adsk{to{background-position:-200% 0}}
+:where(html:where(:not(.kh-portal))) #root .ad-card{background:var(--card2);border:1px solid transparent}
+:where(html:where(:not(.kh-portal))) #root .ad-card:hover{background:var(--hov)}
+:where(html:where(:not(.kh-portal))) #root .ad-card .ad-actions .ad-open{background:var(--accent);color:var(--on-accent);border:0}
+:where(html:where(:not(.kh-portal))) .ad-pv{margin-bottom:14px}
+:where(html:where(:not(.kh-portal))) #root .ad-pv .ad-card:hover{transform:none;background:var(--card2)}
+:where(html:where(:not(.kh-portal))) .ad-pv-l{font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--ink-soft);text-align:center;margin-top:6px}
+:where(html:where(:not(.kh-portal))) .ad-pop{max-width:400px;display:flex;flex-direction:column;gap:12px}
+:where(html:where(:not(.kh-portal))) .ad-pop-top{display:flex;align-items:center;justify-content:space-between}
+:where(html:where(:not(.kh-portal))) .ad-pop-tag{font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:var(--card2);color:var(--ink-soft)}
+:where(html:where(:not(.kh-portal))) .ad-pop-x{min-width:64px;height:34px;padding:0 16px;border:0;border-radius:99px;background:var(--card2);color:var(--ink);cursor:pointer;font:700 13px Inter,sans-serif;white-space:nowrap;flex-shrink:0}
+:where(html:where(:not(.kh-portal))) .ad-pop-x:hover{background:var(--hov)}
+:where(html:where(:not(.kh-portal))) .ad-pop .ad-img{max-height:210px}
+:where(html:where(:not(.kh-portal))) .ad-pop .add-btn{margin:4px 0 0}
+:where(html:where(:not(.kh-portal))) .ad-pop-skip{border:0;background:transparent;color:var(--ink-soft);font:600 13px Inter,sans-serif;padding:8px;cursor:pointer}
+:where(html:where(:not(.kh-portal))) .ad-pop-skip:hover{color:var(--ink)}
+:where(html:where(:not(.kh-portal))) .sync-dot{position:relative;width:34px;height:40px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:where(html:where(:not(.kh-portal))) .sync-dot i{position:relative;display:block;width:12px;height:12px;border-radius:50%;background:var(--sd)}
+:where(html:where(:not(.kh-portal))) .sync-dot i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--sd);opacity:0}
+:where(html:where(:not(.kh-portal))) .sync-dot[data-s="synced"] i,:where(html:where(:not(.kh-portal))) .sync-dot[data-s="pending"] i{animation:sdPulse 1.8s ease-in-out infinite}
+:where(html:where(:not(.kh-portal))) .sync-dot[data-s="synced"] i::after,:where(html:where(:not(.kh-portal))) .sync-dot[data-s="pending"] i::after{animation:sdRing 1.8s ease-out infinite}
+:where(html:where(:not(.kh-portal))) .sync-dot{--sd:var(--accent)}
+:where(html:where(:not(.kh-portal))) .sync-dot[data-s="synced"]{--sd:var(--accent)}
+:where(html:where(:not(.kh-portal))) .sync-dot[data-s="pending"] i{animation-duration:.9s}
+@keyframes sdPulse{0%,100%{transform:scale(.75)}50%{transform:scale(1.3)}}
+@keyframes sdRing{0%{transform:scale(1);opacity:.5}100%{transform:scale(2.7);opacity:0}}
+:where(html:where(:not(.kh-portal))) .sync-dot:active{transform:scale(.9)}
+@media (prefers-reduced-motion:reduce){
+:where(html:where(:not(.kh-portal))) .sync-dot i,:where(html:where(:not(.kh-portal))) .sync-dot i::after{animation:none}
+}
+:where(html:where(:not(.kh-portal))) .kh-mtxt{font-size:14px;line-height:1.55;color:var(--ink)}
+:where(html:where(:not(.kh-portal))) .kh-mtxt p{margin:0 0 8px}
+:where(html:where(:not(.kh-portal))) .kh-mtxt .kh-mnote{font-size:12px;color:var(--ink-soft)}
+:where(html:where(:not(.kh-portal))) .exp-row{display:flex;gap:10px;align-items:stretch;margin:4px 0 14px}
+:where(html:where(:not(.kh-portal))) .exp-big{flex:1;border:0;border-radius:14px;padding:16px 14px;background:var(--accent,#4aa8e8);color:var(--on-accent,#fff);font:700 16px Inter,sans-serif;text-align:left;cursor:pointer;box-shadow:var(--card-shadow)}
+:where(html:where(:not(.kh-portal))) .exp-big small{display:block;font:500 12px Inter,sans-serif;opacity:.9;margin-top:4px}
+:where(html:where(:not(.kh-portal))) .exp-small{width:34%;min-width:96px;border:1px solid var(--line,#e5e5e5);border-radius:14px;padding:16px 10px;background:var(--card2,#f2f2f2);color:var(--ink,#333);font:600 13px Inter,sans-serif;cursor:pointer}
+:where(html:where(:not(.kh-portal))) .sync-dot[data-s="synced"] i{width:8px;height:8px}
+:where(html:where(:not(.kh-portal))) .ow-card{background:var(--card2,#f2f2f2);border-radius:14px;padding:14px;margin:10px 0;box-shadow:var(--card-shadow)}
+:where(html:where(:not(.kh-portal))) .ow-card label{display:block;font:600 12px Inter,sans-serif;color:var(--ink-soft,#777);margin:10px 0 4px}
+:where(html:where(:not(.kh-portal))) .ow-card input{width:100%;padding:10px 12px;border:1px solid var(--line,#e5e5e5);border-radius:10px;background:var(--input,#f9f9f9);color:var(--ink,#333);font:500 15px Inter,sans-serif}
+:where(html:where(:not(.kh-portal))) .ow-big{font:800 24px Inter,sans-serif;color:var(--ink,#333);margin:2px 0}
+:where(html:where(:not(.kh-portal))) .ow-hist{font:500 13px Inter,sans-serif;color:var(--ink-soft,#777);padding:8px 2px;border-bottom:1px dashed var(--line,#e5e5e5)}
+:where(html:where(:not(.kh-portal))) .ow-note{font:500 12px Inter,sans-serif;color:var(--ink-soft,#777);margin-top:4px}
+:where(html:where(:not(.kh-portal))) #g-u:focus,:where(html:where(:not(.kh-portal))) #g-p:focus{border-color:#111111!important;box-shadow:0 0 0 3px rgba(0,0,0,.12);outline:none}
+:where(html:where(:not(.kh-portal))) #g-u,:where(html:where(:not(.kh-portal))) #g-p{background:#fff!important;color:#111!important;color-scheme:light;transition:border-color .2s ease,box-shadow .2s ease}
+:where(html:where(:not(.kh-portal))) #g-u::placeholder,:where(html:where(:not(.kh-portal))) #g-p::placeholder{color:#8a8a93}
+:where(html:where(:not(.kh-portal))) #g-u:-webkit-autofill,:where(html:where(:not(.kh-portal))) #g-u:-webkit-autofill:hover,:where(html:where(:not(.kh-portal))) #g-u:-webkit-autofill:focus,:where(html:where(:not(.kh-portal))) #g-p:-webkit-autofill,:where(html:where(:not(.kh-portal))) #g-p:-webkit-autofill:hover,:where(html:where(:not(.kh-portal))) #g-p:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 1000px #fff inset!important;box-shadow:0 0 0 1000px #fff inset!important;-webkit-text-fill-color:#111!important;caret-color:#111;transition:background-color 99999s ease-out 0s}
+@keyframes ghIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+:where(html:where(:not(.kh-portal))) #g-card{animation:ghIn .5s cubic-bezier(.22,1,.36,1) both}
+:where(html:where(:not(.kh-portal))) #g-m:empty,:where(html:where(:not(.kh-portal))) #g-sub:empty{display:none}
+:where(html:where(:not(.kh-portal))) #g-skip:hover{background:#d4d4d8}
+:where(html:where(:not(.kh-portal))) #g-go,:where(html:where(:not(.kh-portal))) #g-sw{transition:transform .15s ease,opacity .2s ease}
+:where(html:where(:not(.kh-portal))) #g-go:active,:where(html:where(:not(.kh-portal))) #g-sw:active{transform:scale(.98)}
+:where(html:where(:not(.kh-portal))) #g-go:disabled{opacity:.6}
+@media (prefers-reduced-motion:reduce){
+:where(html:where(:not(.kh-portal))) #g-card{animation:none}
+}
+
+/* ===== Customer + Admin ===== */
+:root:where(.kh-portal){--paper:#F3E9D6;--paper-dark:#E9DBBE;--ink:#2B1B12;--ink-soft:#5B4636;--ledger-red:#8B2635;--ledger-red-soft:#B85C63;--paid-green:#3F6F52;--paid-green-soft:#6E9A7C;--gold:#B8863E;--gold-line:rgba(184,134,62,0.35);--amber:#B8860B;--blue:#3A5A8C;--card-shadow:0 2px 8px rgba(43,27,18,0.15),0 1px 2px rgba(43,27,18,0.08)}
+:where(html:where(.kh-portal)) *{box-sizing:border-box}
+html:where(.kh-portal),:where(html:where(.kh-portal)) body{margin:0;padding:0}
+:where(html:where(.kh-portal)) body{text-align:left;direction:ltr;background:repeating-linear-gradient(180deg,transparent 0px,transparent 37px,var(--gold-line) 38px),var(--paper);color:var(--ink);font-family:'Inter',sans-serif;min-height:100vh;padding:0 0 60px 0}
+:where(html:where(.kh-portal)) h1,:where(html:where(.kh-portal)) h2,:where(html:where(.kh-portal)) h3{font-family:'Inter',sans-serif;font-weight:800}
+:where(html:where(.kh-portal)) .app{max-width:780px;margin:0 auto;padding:22px 16px 40px}
+:where(html:where(.kh-portal)) header.top{display:flex;align-items:center;justify-content:space-between;border-bottom:3px double var(--ledger-red);padding-bottom:14px;margin-bottom:14px}
+:where(html:where(.kh-portal)) header.top h1{font-size:24px;color:var(--ledger-red);margin:0;letter-spacing:0.3px}
+:where(html:where(.kh-portal)) header.top .sub{font-size:12px;color:var(--ink-soft);margin-top:2px}
+:where(html:where(.kh-portal)) .lock-btn{background:none;border:none;color:var(--ink-soft);font-size:20px;cursor:pointer;padding:6px}
+:where(html:where(.kh-portal)) .tabs{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
+:where(html:where(.kh-portal)) .tab-btn{flex:1;min-width:70px;padding:9px 6px;border-radius:10px;border:1px solid var(--gold-line);background:var(--paper-dark);color:var(--ink-soft);font-weight:600;font-size:13px;cursor:pointer}
+:where(html:where(.kh-portal)) .tab-btn.active{background:var(--ledger-red);color:#fff;border-color:var(--ledger-red)}
+:where(html:where(.kh-portal)) .grand-totals{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+:where(html:where(.kh-portal)) .gt-card{flex:1;min-width:130px;background:var(--paper-dark);border:1px solid var(--gold-line);border-radius:10px;padding:12px 14px;box-shadow:var(--card-shadow)}
+:where(html:where(.kh-portal)) .gt-card .label{font-size:11px;color:var(--ink-soft);margin-bottom:4px}
+:where(html:where(.kh-portal)) .gt-card .value{font-size:20px;font-weight:700}
+:where(html:where(.kh-portal)) .gt-card.red .value{color:var(--ledger-red)}
+:where(html:where(.kh-portal)) .gt-card.green .value{color:var(--paid-green)}
+:where(html:where(.kh-portal)) .gt-card.amber .value{color:var(--amber)}
+:where(html:where(.kh-portal)) .gt-card.blue .value{color:var(--blue)}
+:where(html:where(.kh-portal)) .filter-row{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+:where(html:where(.kh-portal)) .chip-toggle{padding:8px 14px;border-radius:20px;border:1px solid var(--gold-line);background:transparent;color:var(--ink-soft);font-size:13px;font-weight:600;cursor:pointer}
+:where(html:where(.kh-portal)) .chip-toggle.on{background:var(--ledger-red);color:#fff;border-color:var(--ledger-red)}
+:where(html:where(.kh-portal)) .search-wrap{position:relative;margin-bottom:14px}
+:where(html:where(.kh-portal)) .search-wrap input{width:100%;padding:12px 42px 12px 14px;border:1px solid var(--gold-line);border-radius:10px;font-size:15px;font-family:'Inter',sans-serif;background:#fff8ea;color:var(--ink);box-shadow:var(--card-shadow)}
+:where(html:where(.kh-portal)) .search-wrap input:focus{outline:2px solid var(--ledger-red);outline-offset:1px}
+:where(html:where(.kh-portal)) .search-wrap .search-icon{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:16px;color:var(--ink-soft);pointer-events:none}
+:where(html:where(.kh-portal)) .no-results{text-align:center;padding:30px 20px;color:var(--ink-soft);font-size:14px}
+:where(html:where(.kh-portal)) .add-btn{display:block;background:var(--ledger-red);color:#F3E9D6;border:none;padding:12px 18px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:var(--card-shadow);width:100%;margin-bottom:16px}
+:where(html:where(.kh-portal)) .add-btn.secondary{background:var(--paid-green)}
+:where(html:where(.kh-portal)) .add-btn.blue{background:var(--blue)}
+:where(html:where(.kh-portal)) .add-btn:active{transform:translateY(1px)}
+:where(html:where(.kh-portal)) .btn-row{display:flex;gap:10px}
+:where(html:where(.kh-portal)) .btn-row .add-btn{flex:1}
+:where(html:where(.kh-portal)) .cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:480px){
+:where(html:where(.kh-portal)) .cards-grid{grid-template-columns:1fr}
+}
+:where(html:where(.kh-portal)) .cust-card{background:#fff8ea;border:1px solid var(--gold-line);border-radius:12px;padding:14px;box-shadow:var(--card-shadow);cursor:pointer;display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden}
+:where(html:where(.kh-portal)) .cust-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--gold)}
+:where(html:where(.kh-portal)) .cust-card.defaulter::before{background:#7a1010}
+:where(html:where(.kh-portal)) .cust-card.cleared::before{background:var(--paid-green)}
+:where(html:where(.kh-portal)) .defaulter-badge{position:absolute;top:8px;right:8px;background:#7a1010;color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px;letter-spacing:0.3px}
+:where(html:where(.kh-portal)) .cleared-badge{position:absolute;top:8px;right:8px;background:var(--paid-green);color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px;letter-spacing:0.3px}
+:where(html:where(.kh-portal)) .cust-top{display:flex;align-items:center;gap:10px}
+:where(html:where(.kh-portal)) .avatar{width:44px;height:44px;border-radius:50%;background:var(--ledger-red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;flex-shrink:0;overflow:hidden}
+:where(html:where(.kh-portal)) .avatar img{width:100%;height:100%;object-fit:cover}
+:where(html:where(.kh-portal)) .detail-header .avatar{cursor:pointer}
+:where(html:where(.kh-portal)) .img-lightbox{position:fixed;inset:0;background:rgba(20,12,6,0.88);display:flex;align-items:center;justify-content:center;z-index:200;padding:24px}
+:where(html:where(.kh-portal)) .img-lightbox img{max-width:100%;max-height:75vh;border-radius:12px;box-shadow:0 4px 24px rgba(0,0,0,0.5)}
+:where(html:where(.kh-portal)) .img-lightbox .lb-close{position:absolute;top:16px;right:18px;background:rgba(255,255,255,0.15);color:#fff;border:none;font-size:20px;width:38px;height:38px;border-radius:50%;cursor:pointer}
+:where(html:where(.kh-portal)) .img-lightbox .lb-content{display:flex;flex-direction:column;align-items:center;gap:16px;max-width:100%}
+:where(html:where(.kh-portal)) .img-lightbox .lb-placeholder{width:180px;height:180px;border-radius:50%;background:var(--ledger-red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:700}
+:where(html:where(.kh-portal)) .img-lightbox .lb-change-btn{background:var(--gold);color:#fff;border:none;padding:10px 20px;border-radius:20px;font-size:14px;font-weight:700;cursor:pointer}
+:where(html:where(.kh-portal)) .cust-name{font-size:17px;font-weight:700}
+:where(html:where(.kh-portal)) .cust-date{font-size:11px;color:var(--ink-soft)}
+:where(html:where(.kh-portal)) .cust-balance-row{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed var(--gold-line);padding-top:8px;font-size:12px}
+:where(html:where(.kh-portal)) .cust-balance-row .bal-val{font-size:16px;font-weight:700}
+:where(html:where(.kh-portal)) .empty-state{text-align:center;padding:50px 20px;color:var(--ink-soft)}
+:where(html:where(.kh-portal)) .empty-state .big{font-size:38px;margin-bottom:10px}
+:where(html:where(.kh-portal)) .back-btn{background:none;border:none;color:var(--ledger-red);font-size:14px;font-weight:600;cursor:pointer;margin-bottom:10px;padding:6px 0}
+:where(html:where(.kh-portal)) .detail-header{background:#fff8ea;border:1px solid var(--gold-line);border-radius:12px;padding:16px;margin-bottom:16px;box-shadow:var(--card-shadow)}
+:where(html:where(.kh-portal)) .detail-header .cust-top{margin-bottom:10px;align-items:flex-start}
+:where(html:where(.kh-portal)) .detail-header .cust-name{font-size:20px}
+:where(html:where(.kh-portal)) .totals-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+:where(html:where(.kh-portal)) .totals-row .pill{flex:1;min-width:95px;text-align:center;border-radius:8px;padding:8px;font-size:11px}
+:where(html:where(.kh-portal)) .pill .v{font-size:15px;font-weight:700;display:block;margin-top:2px}
+:where(html:where(.kh-portal)) .pill.red{background:rgba(139,38,53,0.1);color:var(--ledger-red)}
+:where(html:where(.kh-portal)) .pill.green{background:rgba(63,111,82,0.1);color:var(--paid-green)}
+:where(html:where(.kh-portal)) .pill.neutral{background:rgba(43,27,18,0.06);color:var(--ink-soft)}
+:where(html:where(.kh-portal)) .defaulter-strip{margin-top:10px;background:#7a1010;color:#fff;font-size:12px;font-weight:600;padding:8px 10px;border-radius:8px;text-align:center}
+:where(html:where(.kh-portal)) .action-row{display:flex;gap:10px;margin-bottom:18px}
+:where(html:where(.kh-portal)) .action-row button{flex:1;padding:12px;border-radius:10px;border:none;font-size:14px;font-weight:700;cursor:pointer;box-shadow:var(--card-shadow)}
+:where(html:where(.kh-portal)) .action-row .item-btn{background:var(--ledger-red);color:#fff}
+:where(html:where(.kh-portal)) .action-row .pay-btn{background:var(--paid-green);color:#fff}
+:where(html:where(.kh-portal)) .session-block{margin-bottom:18px}
+:where(html:where(.kh-portal)) .session-date{font-size:12px;color:var(--ink-soft);border-bottom:1px solid var(--gold-line);padding-bottom:6px;margin-bottom:8px;display:flex;justify-content:space-between}
+:where(html:where(.kh-portal)) .entry-line{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:#fff8ea;border:1px solid var(--gold-line);border-radius:8px;margin-bottom:6px;font-size:14px}
+:where(html:where(.kh-portal)) .entry-line.item{border-left:4px solid var(--ledger-red)}
+:where(html:where(.kh-portal)) .entry-line.payment{border-left:4px solid var(--paid-green)}
+:where(html:where(.kh-portal)) .entry-desc .item-name{font-weight:600}
+:where(html:where(.kh-portal)) .entry-desc .item-meta{font-size:12px;color:var(--ink-soft)}
+:where(html:where(.kh-portal)) .entry-amt{font-weight:700;font-size:14px;white-space:nowrap}
+:where(html:where(.kh-portal)) .entry-line.item .entry-amt{color:var(--ledger-red)}
+:where(html:where(.kh-portal)) .entry-line.payment .entry-amt{color:var(--paid-green)}
+:where(html:where(.kh-portal)) .stock-card{background:#fff8ea;border:1px solid var(--gold-line);border-radius:12px;padding:14px;box-shadow:var(--card-shadow);cursor:pointer;position:relative;overflow:hidden}
+:where(html:where(.kh-portal)) .stock-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--paid-green)}
+:where(html:where(.kh-portal)) .stock-card.restock::before{background:var(--amber)}
+:where(html:where(.kh-portal)) .stock-card.fail::before{background:#7a1010}
+:where(html:where(.kh-portal)) .stock-name{font-size:16px;font-weight:700;margin-bottom:4px}
+:where(html:where(.kh-portal)) .stock-meta{font-size:12px;color:var(--ink-soft);margin-bottom:8px}
+:where(html:where(.kh-portal)) .stock-badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px}
+:where(html:where(.kh-portal)) .stock-badge.ok{background:rgba(63,111,82,0.12);color:var(--paid-green)}
+:where(html:where(.kh-portal)) .stock-badge.restock{background:rgba(184,134,11,0.15);color:var(--amber)}
+:where(html:where(.kh-portal)) .stock-badge.fail{background:rgba(122,16,16,0.12);color:#7a1010}
+:where(html:where(.kh-portal)) .ledger-list{margin-bottom:18px}
+:where(html:where(.kh-portal)) .ledger-line{display:flex;justify-content:space-between;align-items:center;padding:10px;background:#fff8ea;border:1px solid var(--gold-line);border-radius:8px;margin-bottom:6px;font-size:14px}
+:where(html:where(.kh-portal)) .ledger-line .l-desc .l-name{font-weight:600}
+:where(html:where(.kh-portal)) .ledger-line .l-desc .l-meta{font-size:11px;color:var(--ink-soft)}
+:where(html:where(.kh-portal)) .ledger-line .l-amt{font-weight:700;font-size:14px}
+:where(html:where(.kh-portal)) .cat-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;margin-right:6px}
+:where(html:where(.kh-portal)) .cat-badge.personal{background:rgba(58,90,140,0.12);color:var(--blue)}
+:where(html:where(.kh-portal)) .cat-badge.business{background:rgba(184,134,11,0.15);color:var(--amber)}
+:where(html:where(.kh-portal)) .section-title{font-size:14px;font-weight:700;color:var(--ink-soft);margin:16px 0 8px}
+:where(html:where(.kh-portal)) .modal-overlay{position:fixed;inset:0;background:rgba(43,27,18,0.5);display:flex;align-items:flex-end;justify-content:center;z-index:50}
+@media (min-width:600px){
+:where(html:where(.kh-portal)) .modal-overlay{align-items:center}
+}
+:where(html:where(.kh-portal)) .modal{background:var(--paper);width:100%;max-width:440px;border-radius:16px 16px 0 0;padding:20px;box-shadow:0 -4px 20px rgba(0,0,0,0.3);max-height:92vh;overflow-y:auto}
+@media (min-width:600px){
+:where(html:where(.kh-portal)) .modal{border-radius:16px}
+}
+:where(html:where(.kh-portal)) .modal h3{margin:0 0 14px;color:var(--ledger-red);font-size:19px}
+:where(html:where(.kh-portal)) .field{margin-bottom:12px}
+:where(html:where(.kh-portal)) .field label{display:block;font-size:12px;color:var(--ink-soft);margin-bottom:4px;font-weight:600}
+:where(html:where(.kh-portal)) .field-row{display:flex;gap:8px;align-items:flex-end}
+:where(html:where(.kh-portal)) .field-row .field{flex:1;margin-bottom:12px}
+:where(html:where(.kh-portal)) .field input,:where(html:where(.kh-portal)) .field select{width:100%;padding:11px;border:1px solid var(--gold-line);border-radius:8px;font-size:16px;font-family:'Inter',sans-serif;background:#fff8ea;color:var(--ink)}
+:where(html:where(.kh-portal)) .field input:focus,:where(html:where(.kh-portal)) .field select:focus{outline:2px solid var(--ledger-red);outline-offset:1px}
+:where(html:where(.kh-portal)) .modal-actions{display:flex;gap:10px;margin-top:16px}
+:where(html:where(.kh-portal)) .modal-actions button{flex:1;padding:12px;border-radius:8px;border:none;font-size:14px;font-weight:700;cursor:pointer}
+:where(html:where(.kh-portal)) .modal-actions .cancel{background:transparent;color:var(--ink-soft);border:1px solid var(--gold-line)}
+:where(html:where(.kh-portal)) .cz-preview{display:flex;align-items:center;gap:12px;padding:14px;border-radius:12px;border:1px solid var(--gold-line);margin-bottom:18px;box-shadow:var(--card-shadow);background:var(--paper);transition:background .2s ease}
+:where(html:where(.kh-portal)) .cz-preview-icon{width:52px;height:52px;border-radius:14px;object-fit:cover;border:1px solid var(--gold-line);background:#fff8ea;flex-shrink:0}
+:where(html:where(.kh-portal)) .cz-preview-text{min-width:0}
+:where(html:where(.kh-portal)) .cz-preview-name{font-size:16px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:where(html:where(.kh-portal)) .cz-preview-sub{font-size:11px;color:var(--ink-soft);margin-top:2px}
+:where(html:where(.kh-portal)) .cz-section-label{font-size:11px;font-weight:800;letter-spacing:0.6px;text-transform:uppercase;color:var(--gold);margin:18px 0 8px}
+:where(html:where(.kh-portal)) .cz-section-label:first-of-type{margin-top:0}
+:where(html:where(.kh-portal)) .cz-icon-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+:where(html:where(.kh-portal)) .cz-icon-remove{background:transparent;border:1px solid var(--gold-line);color:var(--ledger-red);font-size:12px;font-weight:700;padding:7px 10px;border-radius:8px;cursor:pointer}
+:where(html:where(.kh-portal)) .cz-swatch{transition:transform .1s ease}
+:where(html:where(.kh-portal)) .cz-swatch:active{transform:scale(0.9)}
+:where(html:where(.kh-portal)) .modal-actions .cz-reset{background:transparent;color:var(--ink-soft);border:1px solid var(--gold-line);flex:0.8}
+:where(html:where(.kh-portal)) .modal-actions .confirm{background:var(--ledger-red);color:#fff}
+:where(html:where(.kh-portal)) .modal-actions .confirm.pay{background:var(--paid-green)}
+:where(html:where(.kh-portal)) .modal-actions .confirm.stock{background:var(--paid-green)}
+:where(html:where(.kh-portal)) .modal-actions .confirm.blue{background:var(--blue)}
+:where(html:where(.kh-portal)) .calc-preview{text-align:center;font-size:13px;color:var(--ink-soft);margin-bottom:10px}
+:where(html:where(.kh-portal)) .calc-preview b{color:var(--ledger-red);font-size:16px}
+:where(html:where(.kh-portal)) .picker-search{width:100%;padding:11px;border:1px solid var(--gold-line);border-radius:8px;font-size:15px;background:#fff8ea;color:var(--ink);margin-bottom:10px}
+:where(html:where(.kh-portal)) .picker-list{max-height:260px;overflow-y:auto;margin-bottom:10px}
+:where(html:where(.kh-portal)) .picker-item{display:flex;justify-content:space-between;align-items:center;padding:10px;border:1px solid var(--gold-line);border-radius:8px;margin-bottom:6px;cursor:pointer;background:#fff8ea}
+:where(html:where(.kh-portal)) .picker-item:hover{background:var(--paper-dark)}
+:where(html:where(.kh-portal)) .picker-item .pn{font-weight:600;font-size:14px}
+:where(html:where(.kh-portal)) .picker-item .pm{font-size:11px;color:var(--ink-soft)}
+:where(html:where(.kh-portal)) .picker-empty{text-align:center;color:var(--ink-soft);font-size:13px;padding:16px}
+:where(html:where(.kh-portal)) .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 20px;border-radius:20px;font-size:14px;z-index:100;box-shadow:0 4px 12px rgba(0,0,0,0.3)}
+:where(html:where(.kh-portal)) .loading{text-align:center;padding:60px 20px;color:var(--ink-soft)}
+:where(html:where(.kh-portal)) .auth-wrap{max-width:420px;margin:0 auto;padding:40px 20px;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+:where(html:where(.kh-portal)) .auth-card{background:#fff8ea;border:1px solid var(--gold-line);border-radius:16px;padding:26px 22px;box-shadow:var(--card-shadow)}
+:where(html:where(.kh-portal)) .auth-card h1{color:var(--ledger-red);font-size:24px;margin:0 0 4px;text-align:center}
+:where(html:where(.kh-portal)) .auth-card .auth-sub{text-align:center;color:var(--ink-soft);font-size:13px;margin-bottom:22px}
+:where(html:where(.kh-portal)) .auth-card .field{margin-bottom:14px}
+:where(html:where(.kh-portal)) .auth-btn{width:100%;background:var(--ledger-red);color:#fff;border:none;padding:13px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;margin-top:6px}
+:where(html:where(.kh-portal)) .auth-link{display:block;text-align:center;margin-top:14px;font-size:12px;color:var(--ink-soft);background:none;border:none;cursor:pointer;text-decoration:underline}
+:where(html:where(.kh-portal)) .pin-dots{display:flex;justify-content:center;gap:12px;margin:18px 0}
+:where(html:where(.kh-portal)) .pin-dots .dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--gold-line)}
+:where(html:where(.kh-portal)) .pin-dots .dot.filled{background:var(--ledger-red);border-color:var(--ledger-red)}
+:where(html:where(.kh-portal)) .paymethod-row{display:flex;gap:10px;margin-bottom:14px}
+:where(html:where(.kh-portal)) .paymethod-opt{flex:1;text-align:center;padding:12px 8px;border-radius:10px;border:1px solid var(--gold-line);background:var(--paper-dark);color:var(--ink-soft);font-weight:700;font-size:13px;cursor:pointer}
+:where(html:where(.kh-portal)) .paymethod-opt.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+:where(html:where(.kh-portal)) .sub-badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:14px}
+:where(html:where(.kh-portal)) .sub-badge.active{background:rgba(63,111,82,0.15);color:var(--paid-green)}
+:where(html:where(.kh-portal)) .sub-badge.inactive{background:rgba(139,38,53,0.12);color:var(--ledger-red)}
+:where(html:where(.kh-portal)) .plan-row{display:flex;gap:10px;margin-bottom:16px}
+:where(html:where(.kh-portal)) .plan-card{flex:1;border:2px solid var(--gold-line);border-radius:12px;padding:16px 10px;text-align:center;background:#fff8ea;cursor:pointer;box-shadow:var(--card-shadow)}
+:where(html:where(.kh-portal)) .plan-card.selected{border-color:var(--ledger-red);background:rgba(139,38,53,0.06)}
+:where(html:where(.kh-portal)) .plan-card .plan-name{font-weight:700;font-size:14px;margin-bottom:6px}
+:where(html:where(.kh-portal)) .plan-card .plan-price{font-size:20px;font-weight:800;color:var(--ledger-red)}
+:where(html:where(.kh-portal)) .plan-card .plan-note{font-size:11px;color:var(--ink-soft);margin-top:4px}
+:where(html:where(.kh-portal)) .pay-box{background:var(--paper-dark);border:1px dashed var(--gold-line);border-radius:10px;padding:14px;margin-bottom:16px;font-size:13px;line-height:1.6}
+:where(html:where(.kh-portal)) .pay-box b{color:var(--ledger-red)}
+:where(html:where(.kh-portal)) .wa-btn{display:block;width:100%;background:#25D366;color:#fff;border:none;padding:13px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;margin-bottom:16px;text-decoration:none;text-align:center}
+:root:where(.kh-portal){--accent:#4aa8e8;--bg:#ffffff;--card:#ffffff;--card2:#f2f2f2;--input:#f9f9f9;--ink:#333333;--ink-soft:#777777;--line:#e5e5e5;
+--paper:var(--bg);--paper-dark:var(--card2);--gold-line:var(--line);--gold:var(--accent);--blue:var(--accent);
+--ledger-red:#d64545;--paid-green:#2e9e63;--paid-green-soft:#6cc59a;--amber:#c27c0e;--card-shadow:0 2px 8px rgba(0,0,0,.06)}
+:root:where(.kh-portal)[data-theme="dark"]{--bg:#111827;--card:#1f2937;--card2:#1f2937;--input:#111827;--ink:#f3f4f6;--ink-soft:#9ca3af;--line:#374151;--ledger-red:#f87171;--paid-green:#4ade80;--amber:#fbbf24;--card-shadow:0 3px 12px rgba(0,0,0,.3);color-scheme:dark}
+html:where(.kh-portal),:where(html:where(.kh-portal)) body{background:var(--bg)}
+:where(html:where(.kh-portal)) body{background:var(--bg)!important;background-image:none!important;color:var(--ink)}
+:where(html:where(.kh-portal)) header.top{border-bottom:2px solid var(--line)}
+:where(html:where(.kh-portal)) header.top h1{color:var(--ink);font-size:26px}
+:where(html:where(.kh-portal)) .icons{display:flex;gap:8px}
+:where(html:where(.kh-portal)) .icon-btn{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;transition:.2s;padding:0}
+:where(html:where(.kh-portal)) .icon-btn:hover{background:var(--card2);transform:translateY(-2px)}
+:where(html:where(.kh-portal)) .icon-btn:active{transform:scale(.92)}
+:where(html:where(.kh-portal)) .icon-btn.pro{color:var(--accent);border-color:var(--accent)}
+:where(html:where(.kh-portal)) .ic{display:inline-flex;vertical-align:-.2em}
+:where(html:where(.kh-portal)) .ic svg{width:1.15em;height:1.15em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:where(html:where(.kh-portal)) .tab-btn,:where(html:where(.kh-portal)) .chip-toggle,:where(html:where(.kh-portal)) .gt-card{background:var(--card2);color:var(--ink);border-color:var(--line)}
+:where(html:where(.kh-portal)) .tab-btn.active,:where(html:where(.kh-portal)) .chip-toggle.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+:where(html:where(.kh-portal)) .add-btn{background:var(--accent);color:#fff;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+:where(html:where(.kh-portal)) .add-btn.secondary{background:var(--paid-green)}
+:where(html:where(.kh-portal)) .add-btn.blue{background:var(--accent)}
+:where(html:where(.kh-portal)) .cust-card,:where(html:where(.kh-portal)) .stock-card,:where(html:where(.kh-portal)) .detail-header,:where(html:where(.kh-portal)) .entry-line,:where(html:where(.kh-portal)) .ledger-line,:where(html:where(.kh-portal)) .ad-card,:where(html:where(.kh-portal)) .plan-card,:where(html:where(.kh-portal)) .auth-card,:where(html:where(.kh-portal)) .picker-item{background:var(--card);border-color:var(--line)}
+:where(html:where(.kh-portal)) .search-wrap input,:where(html:where(.kh-portal)) .field input,:where(html:where(.kh-portal)) .field select,:where(html:where(.kh-portal)) .picker-search{background:var(--input);color:var(--ink);border-color:var(--line)}
+:where(html:where(.kh-portal)) .field input:focus,:where(html:where(.kh-portal)) .field select:focus,:where(html:where(.kh-portal)) .search-wrap input:focus{outline-color:var(--accent)}
+:where(html:where(.kh-portal)) .modal{background:var(--card);color:var(--ink)}
+:where(html:where(.kh-portal)) .modal h3{color:var(--accent)}
+:where(html:where(.kh-portal)) .modal-actions .confirm,:where(html:where(.kh-portal)) .auth-btn{background:var(--accent)}
+:where(html:where(.kh-portal)) .avatar{background:var(--accent)}
+:where(html:where(.kh-portal)) .back-btn{color:var(--accent)}
+:where(html:where(.kh-portal)) .auth-card h1{color:var(--accent)}
+:where(html:where(.kh-portal)) .plan-card.selected{border-color:var(--accent);background:var(--card2)}
+:where(html:where(.kh-portal)) .plan-card .plan-price{color:var(--accent)}
+:where(html:where(.kh-portal)) .pin-dots .dot.filled{background:var(--accent);border-color:var(--accent)}
+:where(html:where(.kh-portal)) .picker-item:hover{background:var(--card2)}
+:where(html:where(.kh-portal)) .pay-box{background:var(--card2);border-color:var(--line)}
+:where(html:where(.kh-portal)) .pay-box b{color:var(--accent)}
+:where(html:where(.kh-portal)) .ad-card .ad-actions button{background:var(--card2);color:var(--ink-soft)}
+:where(html:where(.kh-portal)) .toast{z-index:400}
+:where(html:where(.kh-portal)) .plan-strip{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card2);margin-bottom:14px;cursor:pointer}
+:where(html:where(.kh-portal)) .plan-strip.paid{border-color:var(--accent)}
+:where(html:where(.kh-portal)) .plan-strip .ps-ic{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;flex-shrink:0}
+:where(html:where(.kh-portal)) .plan-strip .ps-t{font-weight:800;font-size:14px}
+:where(html:where(.kh-portal)) .plan-strip .ps-s{font-size:12px;color:var(--ink-soft);margin-top:2px}
+:where(html:where(.kh-portal)) .plan-strip .ps-bar{height:6px;border-radius:6px;background:var(--line);margin-top:6px;overflow:hidden}
+:where(html:where(.kh-portal)) .plan-strip .ps-bar i{display:block;height:100%;background:var(--accent)}
+:where(html:where(.kh-portal)) .plan-strip .ps-go{margin-left:auto;font-size:12px;font-weight:800;color:var(--accent);white-space:nowrap}
+:where(html:where(.kh-portal)) .set-h{display:flex;align-items:center;gap:8px;margin:4px 0 2px;font-size:22px}
+:where(html:where(.kh-portal)) .set-crumb{font-size:11px;color:var(--ink-soft);margin-bottom:14px}
+:where(html:where(.kh-portal)) .set-list{display:flex;flex-direction:column;gap:8px}
+:where(html:where(.kh-portal)) .set-row{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+:where(html:where(.kh-portal)) .set-row.tap{cursor:pointer}
+:where(html:where(.kh-portal)) .set-row.tap:active{transform:scale(.99)}
+:where(html:where(.kh-portal)) .set-ic{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--card2);color:var(--accent);flex-shrink:0}
+:where(html:where(.kh-portal)) .set-tx{flex:1;min-width:0}
+:where(html:where(.kh-portal)) .set-t{font-weight:700;font-size:14px}
+:where(html:where(.kh-portal)) .set-d{font-size:12px;color:var(--ink-soft);margin-top:2px}
+:where(html:where(.kh-portal)) .set-val{font-size:12px;color:var(--ink-soft);font-weight:700;max-width:45%;word-break:break-word;text-align:right}
+:where(html:where(.kh-portal)) .set-tag{font-size:10px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--accent);color:#fff;margin-left:6px}
+:where(html:where(.kh-portal)) .sel-ic{color:var(--accent)}
+:where(html:where(.kh-portal)) .set-note{padding:12px;border:1px dashed var(--line);border-radius:12px;font-size:13px;line-height:1.5;color:var(--ink-soft);margin-bottom:12px}
+:where(html:where(.kh-portal)) .set-note.warn{border-color:var(--accent);color:var(--ink)}
+:where(html:where(.kh-portal)) .sw{width:46px;height:26px;border-radius:99px;border:0;background:var(--line);position:relative;cursor:pointer;flex-shrink:0;padding:0}
+:where(html:where(.kh-portal)) .sw i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+:where(html:where(.kh-portal)) .sw.on{background:var(--accent)}
+:where(html:where(.kh-portal)) .sw.on i{left:23px}
+:where(html:where(.kh-portal)) .sw-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}
+:where(html:where(.kh-portal)) .sw-c{aspect-ratio:1;border-radius:12px;border:2px solid transparent;cursor:pointer}
+:where(html:where(.kh-portal)) .sw-c.sel{outline:3px solid var(--ink);outline-offset:2px}
+:where(html:where(.kh-portal)) .qr-wrap{display:inline-block;padding:8px;background:#fff;border-radius:12px;border:1px solid var(--line)}
+:where(html:where(.kh-portal)) .qr-wrap img{display:block;width:180px;height:180px}
+:where(html:where(.kh-portal)) .ad-pop-item{padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:var(--card2)}
+:where(html:where(.kh-portal)) .ad-pop-item .add-btn{margin:8px 0 0;padding:9px}
+:root:where(.kh-portal){--accent:#111;--on-accent:#fff;--ledger-red:#111;--paid-green:#111;--amber:#111;--ledger-red-soft:#555;--paid-green-soft:#555;--bg:#fff;--card:#fff;--card2:#f4f4f5;--input:#fafafa;--ink:#111;--ink-soft:#666;--line:#e4e4e7;--card-shadow:0 1px 3px rgba(0,0,0,.06),0 6px 16px rgba(0,0,0,.04)}
+:root:where(.kh-portal)[data-theme="dark"]{--accent:#fff;--on-accent:#111;--ledger-red:#fff;--paid-green:#fff;--amber:#fff;--ledger-red-soft:#bbb;--paid-green-soft:#bbb;--bg:#0d0d0f;--card:#161618;--card2:#1e1e21;--input:#0d0d0f;--ink:#fff;--ink-soft:#a1a1aa;--line:#2e2e33;--card-shadow:0 1px 3px rgba(0,0,0,.4),0 8px 20px rgba(0,0,0,.3)}
+:where(html:where(.kh-portal)) body{-webkit-font-smoothing:antialiased;letter-spacing:.1px}
+:where(html:where(.kh-portal)) .app{max-width:820px}
+:where(html:where(.kh-portal)) *{transition:background-color .15s,border-color .15s,color .15s}
+:where(html:where(.kh-portal)) :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+:where(html:where(.kh-portal)) .add-btn,:where(html:where(.kh-portal)) .add-btn.blue,:where(html:where(.kh-portal)) .tab-btn.active,:where(html:where(.kh-portal)) .chip-toggle.on,:where(html:where(.kh-portal)) .avatar,:where(html:where(.kh-portal)) .modal-actions .confirm,:where(html:where(.kh-portal)) .modal-actions .confirm.blue,:where(html:where(.kh-portal)) .auth-btn,:where(html:where(.kh-portal)) .paymethod-opt.on,:where(html:where(.kh-portal)) .plan-strip .ps-ic,:where(html:where(.kh-portal)) .set-tag,:where(html:where(.kh-portal)) .action-row .item-btn,:where(html:where(.kh-portal)) .img-lightbox .lb-change-btn,:where(html:where(.kh-portal)) .img-lightbox .lb-placeholder,:where(html:where(.kh-portal)) .ad-card .ad-actions .ad-open,:where(html:where(.kh-portal)) .defaulter-badge{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+:where(html:where(.kh-portal)) .add-btn.secondary,:where(html:where(.kh-portal)) .modal-actions .confirm.pay,:where(html:where(.kh-portal)) .modal-actions .confirm.stock,:where(html:where(.kh-portal)) .action-row .pay-btn{background:transparent;color:var(--ink);border:1.5px solid var(--ink);box-shadow:none}
+:where(html:where(.kh-portal)) .add-btn,:where(html:where(.kh-portal)) .action-row button,:where(html:where(.kh-portal)) .auth-btn,:where(html:where(.kh-portal)) .modal-actions button{transition:transform .12s,box-shadow .15s,opacity .15s,background-color .15s}
+:where(html:where(.kh-portal)) .add-btn:hover,:where(html:where(.kh-portal)) .action-row button:hover,:where(html:where(.kh-portal)) .auth-btn:hover,:where(html:where(.kh-portal)) .modal-actions .confirm:hover{opacity:.9;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+:where(html:where(.kh-portal)) .add-btn.secondary:hover,:where(html:where(.kh-portal)) .action-row .pay-btn:hover{background:var(--card2);opacity:1}
+:where(html:where(.kh-portal)) .sw.on i{background:var(--on-accent)}
+:where(html:where(.kh-portal)) .defaulter-strip{background:var(--ink)!important;color:var(--bg)!important}
+:where(html:where(.kh-portal)) .cleared-badge{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+:where(html:where(.kh-portal)) .cust-card::before,:where(html:where(.kh-portal)) .stock-card::before{background:var(--line)}
+:where(html:where(.kh-portal)) .cust-card.cleared::before,:where(html:where(.kh-portal)) .stock-card.restock::before{background:var(--ink-soft)}
+:where(html:where(.kh-portal)) .cust-card.defaulter::before,:where(html:where(.kh-portal)) .stock-card.fail::before{background:var(--ink)}
+:where(html:where(.kh-portal)) .pill.red,:where(html:where(.kh-portal)) .pill.green,:where(html:where(.kh-portal)) .pill.neutral{background:var(--card2);color:var(--ink)}
+:where(html:where(.kh-portal)) .stock-badge.ok,:where(html:where(.kh-portal)) .stock-badge.restock,:where(html:where(.kh-portal)) .cat-badge.personal,:where(html:where(.kh-portal)) .cat-badge.business,:where(html:where(.kh-portal)) .sub-badge.active,:where(html:where(.kh-portal)) .sub-badge.inactive,:where(html:where(.kh-portal)) .ad-status.pending,:where(html:where(.kh-portal)) .ad-status.approved,:where(html:where(.kh-portal)) .ad-status.rejected,:where(html:where(.kh-portal)) .ad-err{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+:where(html:where(.kh-portal)) .stock-badge.fail{background:var(--ink);color:var(--bg)}
+:where(html:where(.kh-portal)) .toast{background:var(--ink);color:var(--bg)}
+:where(html:where(.kh-portal)) .ad-actions button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:where(html:where(.kh-portal)) .cust-card,:where(html:where(.kh-portal)) .stock-card,:where(html:where(.kh-portal)) .gt-card,:where(html:where(.kh-portal)) .entry-line,:where(html:where(.kh-portal)) .ledger-line,:where(html:where(.kh-portal)) .ad-card,:where(html:where(.kh-portal)) .set-row{transition:transform .15s,box-shadow .15s,border-color .15s}
+:where(html:where(.kh-portal)) .cust-card:hover,:where(html:where(.kh-portal)) .stock-card:hover,:where(html:where(.kh-portal)) .ad-card:hover{transform:translateY(-2px);border-color:var(--ink-soft);box-shadow:0 10px 24px rgba(0,0,0,.12)}
+:where(html:where(.kh-portal)) .set-row.tap:hover,:where(html:where(.kh-portal)) .picker-item:hover{border-color:var(--ink-soft);background:var(--card2)}
+:where(html:where(.kh-portal)) .tab-btn:hover,:where(html:where(.kh-portal)) .chip-toggle:hover{border-color:var(--ink-soft)}
+:where(html:where(.kh-portal)) .tabs{background:var(--card2);padding:4px;border-radius:12px;border:1px solid var(--line);gap:4px}
+:where(html:where(.kh-portal)) .tab-btn{border:0;background:transparent;border-radius:9px}
+:where(html:where(.kh-portal)) .tab-btn.active{box-shadow:0 2px 8px rgba(0,0,0,.2)}
+:where(html:where(.kh-portal)) header.top{padding:4px 0 14px;border-bottom:1px solid var(--line)}
+:where(html:where(.kh-portal)) header.top .top-l{display:flex;align-items:center;gap:12px;min-width:0}
+:where(html:where(.kh-portal)) header.top h1{font-size:22px}
+:where(html:where(.kh-portal)) .icon-btn{border-radius:12px}
+:where(html:where(.kh-portal)) .icon-btn.wa,:where(html:where(.kh-portal)) #cust-wa-btn{color:#25D366}
+:where(html:where(.kh-portal)) .icon-btn.wa{border-color:rgba(37,211,102,.5)}
+:where(html:where(.kh-portal)) #cust-wa-btn{padding:6px 8px}
+:where(html:where(.kh-portal)) .auth-card .ic,:where(html:where(.kh-portal)) .modal h3 .ic,:where(html:where(.kh-portal)) .auth-card h1 .ic{display:none!important}
+@media (hover:hover){
+:where(html:where(.kh-portal)) [data-tip]{position:relative}
+:where(html:where(.kh-portal)) [data-tip]::after{content:attr(data-tip);position:absolute;left:50%;top:calc(100% + 9px);transform:translate(-50%,-4px);background:var(--ink);color:var(--bg);font:600 11.5px/1 Inter,sans-serif;letter-spacing:.2px;padding:8px 11px;border-radius:8px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s,transform .15s;z-index:500;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+:where(html:where(.kh-portal)) [data-tip]::before{content:"";position:absolute;left:50%;top:calc(100% + 4px);width:9px;height:9px;background:var(--ink);transform:translate(-50%,-4px) rotate(45deg);opacity:0;transition:opacity .15s,transform .15s;pointer-events:none;z-index:499}
+:where(html:where(.kh-portal)) [data-tip]:hover::after,:where(html:where(.kh-portal)) [data-tip]:hover::before{opacity:1;transition-delay:.4s}
+:where(html:where(.kh-portal)) [data-tip]:hover::after{transform:translate(-50%,0)}
+:where(html:where(.kh-portal)) [data-tip]:hover::before{transform:translate(-50%,0) rotate(45deg)}
+:where(html:where(.kh-portal)) .icons [data-tip]::after{left:auto;right:0;transform:translate(0,-4px)}
+:where(html:where(.kh-portal)) .icons [data-tip]:hover::after{transform:translate(0,0)}
+:where(html:where(.kh-portal)) .top-l [data-tip]::after{left:0;transform:translate(0,-4px)}
+:where(html:where(.kh-portal)) .top-l [data-tip]:hover::after{transform:translate(0,0)}
+:where(html:where(.kh-portal)) .tabs .tab-btn:last-child::after{left:auto;right:0;transform:translate(0,-4px)}
+:where(html:where(.kh-portal)) .tabs .tab-btn:last-child:hover::after{transform:translate(0,0)}
+}
+:where(html:where(.kh-portal)) .kbd{font:700 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;padding:6px 10px;border:1px solid var(--line);border-bottom-width:3px;border-radius:7px;background:var(--card2);color:var(--ink);white-space:nowrap}
+:where(html:where(.kh-portal)) .set-prof{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card2);margin-bottom:6px;cursor:pointer}
+:where(html:where(.kh-portal)) .set-av{width:54px;height:54px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;flex-shrink:0}
+:where(html:where(.kh-portal)) .set-pi{flex:1;min-width:0}
+:where(html:where(.kh-portal)) .set-pn{font-weight:800;font-size:16px}
+:where(html:where(.kh-portal)) .set-ps{font-size:12px;color:var(--ink-soft);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:where(html:where(.kh-portal)) .set-plan{font-size:11px;font-weight:800;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--ink-soft)}
+:where(html:where(.kh-portal)) .set-plan.pro{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+:where(html:where(.kh-portal)) .set-sec{font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--ink-soft);margin:18px 4px 8px}
+:where(html:where(.kh-portal)) .set-row{padding:13px 14px}
+:where(html:where(.kh-portal)) .set-ic{border-radius:11px}
+:where(html:where(.kh-portal)) .ad-card{gap:8px;border-radius:14px}
+:where(html:where(.kh-portal)) .ad-img{width:100%;max-height:180px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:var(--card2)}
+:where(html:where(.kh-portal)) .ad-pop-item .ad-img{margin:6px 0}
+:where(html:where(.kh-portal)) .ad-card .ad-actions{align-items:center;flex-wrap:wrap}
+:where(html:where(.kh-portal)) .ad-actions .ad-like,:where(html:where(.kh-portal)) .ad-actions .ad-rep{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:7px 13px;font-size:12.5px;font-weight:700;background:transparent;color:var(--ink-soft);border:1px solid var(--line);transition:all .15s}
+:where(html:where(.kh-portal)) .ad-actions .ad-like b,:where(html:where(.kh-portal)) .ad-actions .ad-rep b{color:var(--ink)}
+:where(html:where(.kh-portal)) .ad-actions .ad-like .vl,:where(html:where(.kh-portal)) .ad-actions .ad-rep .vl{font-weight:600}
+:where(html:where(.kh-portal)) .ad-actions .ad-like:hover:not(:disabled),:where(html:where(.kh-portal)) .ad-actions .ad-rep:hover:not(:disabled){border-color:var(--ink);color:var(--ink);transform:translateY(-1px)}
+:where(html:where(.kh-portal)) .ad-actions .ad-like.on,:where(html:where(.kh-portal)) .ad-actions .ad-rep.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+:where(html:where(.kh-portal)) .ad-actions .ad-like.on b,:where(html:where(.kh-portal)) .ad-actions .ad-rep.on b{color:var(--bg)}
+:where(html:where(.kh-portal)) .ad-actions .ad-open{border-radius:99px;padding:8px 14px}
+:root:where(.kh-portal){--hov:#e6e6e9}
+:root:where(.kh-portal)[data-theme="dark"]{--hov:#2c2c31}
+:where(html:where(.kh-portal)) .add-btn.secondary,:where(html:where(.kh-portal)) .modal-actions .confirm.pay,:where(html:where(.kh-portal)) .modal-actions .confirm.stock,:where(html:where(.kh-portal)) .action-row .pay-btn{background:var(--accent);color:var(--on-accent);border:0;box-shadow:none}
+:where(html:where(.kh-portal)) .add-btn.secondary:hover,:where(html:where(.kh-portal)) .action-row .pay-btn:hover{background:var(--accent);opacity:.9}
+:where(html:where(.kh-portal)) .modal-actions .cancel,:where(html:where(.kh-portal)) .modal-actions .cz-reset,:where(html:where(.kh-portal)) .cz-icon-remove{background:var(--card2);color:var(--ink);border:0}
+:where(html:where(.kh-portal)) .modal-actions .cancel:hover{background:var(--hov)}
+:where(html:where(.kh-portal)) .cust-card,:where(html:where(.kh-portal)) .stock-card,:where(html:where(.kh-portal)) .detail-header,:where(html:where(.kh-portal)) .entry-line,:where(html:where(.kh-portal)) .ledger-line,:where(html:where(.kh-portal)) .ad-card,:where(html:where(.kh-portal)) .plan-card,:where(html:where(.kh-portal)) .picker-item,:where(html:where(.kh-portal)) .gt-card,:where(html:where(.kh-portal)) .set-row,:where(html:where(.kh-portal)) .set-prof,:where(html:where(.kh-portal)) .pay-box,:where(html:where(.kh-portal)) .ad-pop-item,:where(html:where(.kh-portal)) .set-note,:where(html:where(.kh-portal)) .auth-card{background:var(--card2);border:1px solid transparent}
+:where(html:where(.kh-portal)) .set-note,:where(html:where(.kh-portal)) .set-note.warn{border:0}
+:where(html:where(.kh-portal)) .qr-wrap{border:0;background:#fff}
+:where(html:where(.kh-portal)) .cust-card:hover,:where(html:where(.kh-portal)) .stock-card:hover,:where(html:where(.kh-portal)) .ad-card:hover,:where(html:where(.kh-portal)) .entry-line:hover,:where(html:where(.kh-portal)) .ledger-line:hover,:where(html:where(.kh-portal)) .set-row.tap:hover,:where(html:where(.kh-portal)) .picker-item:hover,:where(html:where(.kh-portal)) .set-prof:hover,:where(html:where(.kh-portal)) .plan-card:hover{background:var(--hov);border-color:transparent;box-shadow:none}
+:where(html:where(.kh-portal)) .cust-card:hover,:where(html:where(.kh-portal)) .stock-card:hover,:where(html:where(.kh-portal)) .ad-card:hover{transform:translateY(-1px)}
+:where(html:where(.kh-portal)) .tab-btn,:where(html:where(.kh-portal)) .chip-toggle,:where(html:where(.kh-portal)) .paymethod-opt{border-color:transparent}
+:where(html:where(.kh-portal)) .chip-toggle,:where(html:where(.kh-portal)) .paymethod-opt{background:var(--card2);color:var(--ink)}
+:where(html:where(.kh-portal)) .tab-btn:hover,:where(html:where(.kh-portal)) .chip-toggle:hover,:where(html:where(.kh-portal)) .paymethod-opt:hover{background:var(--hov);border-color:transparent}
+:where(html:where(.kh-portal)) .tab-btn.active,:where(html:where(.kh-portal)) .chip-toggle.on,:where(html:where(.kh-portal)) .paymethod-opt.on,:where(html:where(.kh-portal)) .tab-btn.active:hover,:where(html:where(.kh-portal)) .chip-toggle.on:hover,:where(html:where(.kh-portal)) .paymethod-opt.on:hover{background:var(--accent);color:var(--on-accent)}
+:where(html:where(.kh-portal)) .tabs{border:0}
+:where(html:where(.kh-portal)) header.top{border-bottom:0;padding-bottom:8px}
+:where(html:where(.kh-portal)) .icon-btn{border:0;background:transparent}
+:where(html:where(.kh-portal)) .icon-btn:hover{background:var(--hov);transform:none}
+:where(html:where(.kh-portal)) .lock-btn:hover{background:var(--hov);border-radius:10px}
+:where(html:where(.kh-portal)) .plan-card.selected{background:var(--accent);color:var(--on-accent);border-color:transparent}
+:where(html:where(.kh-portal)) .plan-card.selected .plan-name,:where(html:where(.kh-portal)) .plan-card.selected .plan-price,:where(html:where(.kh-portal)) .plan-card.selected .plan-note{color:var(--on-accent)}
+:where(html:where(.kh-portal)) .stock-badge.ok,:where(html:where(.kh-portal)) .stock-badge.restock,:where(html:where(.kh-portal)) .stock-badge.fail,:where(html:where(.kh-portal)) .cat-badge.personal,:where(html:where(.kh-portal)) .cat-badge.business,:where(html:where(.kh-portal)) .sub-badge.active,:where(html:where(.kh-portal)) .sub-badge.inactive,:where(html:where(.kh-portal)) .ad-status.pending,:where(html:where(.kh-portal)) .ad-status.approved,:where(html:where(.kh-portal)) .ad-status.rejected,:where(html:where(.kh-portal)) .ad-err,:where(html:where(.kh-portal)) .set-plan{border:0}
+:where(html:where(.kh-portal)) .set-plan{background:var(--hov)}
+:where(html:where(.kh-portal)) .cleared-badge{background:var(--hov);border:0}
+:where(html:where(.kh-portal)) .set-ic{background:var(--bg)}
+:where(html:where(.kh-portal)) .set-row{padding:13px 14px;border-radius:12px}
+:where(html:where(.kh-portal)) .kbd{border-color:var(--hov)}
+:where(html:where(.kh-portal)) .ad-actions .ad-like,:where(html:where(.kh-portal)) .ad-actions .ad-rep{border:0;background:var(--bg)}
+:where(html:where(.kh-portal)) .ad-actions .ad-like:hover:not(:disabled),:where(html:where(.kh-portal)) .ad-actions .ad-rep:hover:not(:disabled){background:var(--hov)}
+:where(html:where(.kh-portal)) .ad-actions .ad-like.on,:where(html:where(.kh-portal)) .ad-actions .ad-rep.on{background:var(--accent);color:var(--on-accent)}
+:where(html:where(.kh-portal)) .ad-actions .ad-like.on b,:where(html:where(.kh-portal)) .ad-actions .ad-rep.on b{color:var(--on-accent)}
+:where(html:where(.kh-portal)) .ad-img{border:0}
+:where(html:where(.kh-portal)) .name-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+:where(html:where(.kh-portal)) .name-row h1{margin:0}
+:where(html:where(.kh-portal)) .plan-badge{display:inline-flex;align-items:center;gap:5px;border:0;border-radius:99px;padding:6px 12px;font:800 12px/1 Inter,sans-serif;cursor:pointer;transition:transform .12s,filter .15s}
+:where(html:where(.kh-portal)) .plan-badge .ic svg{width:14px;height:14px}
+:where(html:where(.kh-portal)) .plan-badge.free{background:#38bdf8;color:#04283d}
+:where(html:where(.kh-portal)) .plan-badge.pro{background:var(--accent);color:var(--on-accent)}
+:where(html:where(.kh-portal)) .plan-badge:hover{filter:brightness(.94);transform:translateY(-1px)}
+:where(html:where(.kh-portal)) .wa-img{display:block;border-radius:8px}
+:where(html:where(.kh-portal)) .wa-img-btn{background:transparent;border:0;border-radius:12px;width:46px;height:46px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+:where(html:where(.kh-portal)) .wa-img-btn:hover{background:var(--hov)}
+:where(html:where(.kh-portal)) #cust-wa-btn{padding:6px 8px;line-height:0}
+:where(html:where(.kh-portal)) .sub-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px}
+:where(html:where(.kh-portal)) .link-btn{background:none;border:0;color:var(--ink);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:0}
+:where(html:where(.kh-portal)) .gt-card.mono-amt .value{color:#000!important}
+[data-theme="dark"]:where(.kh-portal) .gt-card.mono-amt .value{color:#fff!important}
+:where(html:where(.kh-portal)) .wa-img{display:block;border-radius:0;overflow:visible}
+:where(html:where(.kh-portal)) .wa-img-btn{overflow:visible}
+:where(html:where(.kh-portal)) #cust-wa-btn{padding:6px;line-height:0;overflow:visible}
+:where(html:where(.kh-portal)) .plan-badge,:where(html:where(.kh-portal)) .set-plan,:where(html:where(.kh-portal)) .plan-badge .ic,:where(html:where(.kh-portal)) .set-plan .ic{color:#fff!important}
+:where(html:where(.kh-portal)) .plan-badge.free,:where(html:where(.kh-portal)) .set-plan:not(.pro){background:#6366f1!important;border:0!important}
+:where(html:where(.kh-portal)) .plan-badge.pro,:where(html:where(.kh-portal)) .set-plan.pro{background:linear-gradient(135deg,#f59e0b,#ea580c)!important;border:0!important}
+:where(html:where(.kh-portal)) .plan-badge svg{stroke:#fff}
+:where(html:where(.kh-portal)) .ad-card{padding:16px;gap:10px;border-radius:18px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+:where(html:where(.kh-portal)) .ad-top{display:flex;align-items:center;gap:12px}
+:where(html:where(.kh-portal)) .ad-meta{min-width:0;flex:1}
+:where(html:where(.kh-portal)) .ad-dp{position:relative;width:54px;height:54px;border-radius:50%;flex-shrink:0;overflow:hidden;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px var(--card2),0 0 0 4px var(--line)}
+:where(html:where(.kh-portal)) .ad-dp-l{font-weight:800;font-size:22px}
+:where(html:where(.kh-portal)) .ad-dp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff;padding:8px;box-sizing:border-box}
+:where(html:where(.kh-portal)) .ad-top .ad-head{font-size:16px;font-weight:800;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:where(html:where(.kh-portal)) .ad-top .ad-link{font-size:12px;opacity:.65;margin:2px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:where(html:where(.kh-portal)) .ad-card .ad-detail{font-size:13.5px;line-height:1.5}
+:where(html:where(.kh-portal)) .ad-card .ad-comment{display:inline-block;align-self:flex-start;background:var(--hov);border-radius:99px;padding:5px 12px;font-size:12px}
+:where(html:where(.kh-portal)) .set-av{overflow:hidden}
+:where(html:where(.kh-portal)) .set-av img,:where(html:where(.kh-portal)) .hdr-av{width:100%;height:100%;object-fit:cover;display:block}
+:where(html:where(.kh-portal)) .hdr-av{width:42px;height:42px;border-radius:50%;flex-shrink:0;background:var(--card2)}
+:where(html:where(.kh-portal)) .set-av.big{width:96px;height:96px;font-size:38px}
+:where(html:where(.kh-portal)) .prof-photo{display:flex;flex-direction:column;align-items:center;gap:14px;margin-bottom:18px}
+:where(html:where(.kh-portal)) .prof-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:100%}
+:where(html:where(.kh-portal)) .prof-btns .add-btn{width:auto;flex:1;min-width:140px;margin:0}
+:where(html:where(.kh-portal)) .set-blk{padding:13px 14px;border-radius:12px;background:var(--card2)}
+:where(html:where(.kh-portal)) .set-blk .set-t{margin-bottom:10px}
+:where(html:where(.kh-portal)) .set-blk .sw-grid{margin-bottom:0}
+:where(html:where(.kh-portal)) .seg{display:flex;gap:6px;background:var(--bg);padding:4px;border-radius:12px}
+:where(html:where(.kh-portal)) .seg-b{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:0;background:transparent;color:var(--ink);font:700 13px Inter,sans-serif;padding:10px 6px;border-radius:9px;cursor:pointer}
+:where(html:where(.kh-portal)) .seg-b:hover{background:var(--hov)}
+:where(html:where(.kh-portal)) .seg-b.on,:where(html:where(.kh-portal)) .seg-b.on:hover{background:var(--accent);color:var(--on-accent)}
+:where(html:where(.kh-portal)) .set-sec+.set-list{margin-bottom:4px}
+:where(html:where(.kh-portal)) #set-q{padding-left:14px}
+:where(html:where(.kh-portal)) .ad-top-row{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+:where(html:where(.kh-portal)) .ad-top-row .icon-btn{flex-shrink:0;background:var(--card2)}
+:where(html:where(.kh-portal)) .ad-sort{display:inline-flex;gap:6px;margin-left:auto}
+:where(html:where(.kh-portal)) .ad-sort .chip-toggle{padding:8px 12px}
+:where(html:where(.kh-portal)) .ad-err{display:flex;justify-content:space-between;align-items:center;gap:10px}
+:where(html:where(.kh-portal)) .ad-share{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:36px;height:34px;border:0;border-radius:99px;background:var(--bg);color:var(--ink-soft);cursor:pointer;padding:0}
+:where(html:where(.kh-portal)) .ad-share:hover{background:var(--hov);color:var(--ink)}
+:where(html:where(.kh-portal)) .ad-skel{height:150px;border-radius:18px;background:linear-gradient(100deg,var(--card2) 30%,var(--hov) 50%,var(--card2) 70%);background-size:200% 100%;animation:kp-adsk 1.2s linear infinite}
+@keyframes kp-adsk{to{background-position:-200% 0}}
+:where(html:where(.kh-portal)) #root .ad-card{background:var(--card2);border:1px solid transparent}
+:where(html:where(.kh-portal)) #root .ad-card:hover{background:var(--hov)}
+:where(html:where(.kh-portal)) #root .ad-card .ad-actions .ad-open{background:var(--accent);color:var(--on-accent);border:0}
+:where(html:where(.kh-portal)) .ad-pv{margin-bottom:14px}
+:where(html:where(.kh-portal)) #root .ad-pv .ad-card:hover{transform:none;background:var(--card2)}
+:where(html:where(.kh-portal)) .ad-pv-l{font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--ink-soft);text-align:center;margin-top:6px}
+:where(html:where(.kh-portal)) .ad-pop{max-width:400px;display:flex;flex-direction:column;gap:12px}
+:where(html:where(.kh-portal)) .ad-pop-top{display:flex;align-items:center;justify-content:space-between}
+:where(html:where(.kh-portal)) .ad-pop-tag{font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:var(--card2);color:var(--ink-soft)}
+:where(html:where(.kh-portal)) .ad-pop-x{min-width:64px;height:34px;padding:0 16px;border:0;border-radius:99px;background:var(--card2);color:var(--ink);cursor:pointer;font:700 13px Inter,sans-serif;white-space:nowrap;flex-shrink:0}
+:where(html:where(.kh-portal)) .ad-pop-x:hover{background:var(--hov)}
+:where(html:where(.kh-portal)) .ad-pop .ad-img{max-height:210px}
+:where(html:where(.kh-portal)) .ad-pop .add-btn{margin:4px 0 0}
+:where(html:where(.kh-portal)) .ad-pop-skip{border:0;background:transparent;color:var(--ink-soft);font:600 13px Inter,sans-serif;padding:8px;cursor:pointer}
+:where(html:where(.kh-portal)) .ad-pop-skip:hover{color:var(--ink)}
+:where(html:where(.kh-portal)) .sync-dot{position:relative;width:34px;height:40px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:where(html:where(.kh-portal)) .sync-dot i{position:relative;display:block;width:12px;height:12px;border-radius:50%;background:var(--sd)}
+:where(html:where(.kh-portal)) .sync-dot i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--sd);opacity:0}
+:where(html:where(.kh-portal)) .sync-dot[data-s="synced"] i,:where(html:where(.kh-portal)) .sync-dot[data-s="pending"] i{animation:kp-sdPulse 1.8s ease-in-out infinite}
+:where(html:where(.kh-portal)) .sync-dot[data-s="synced"] i::after,:where(html:where(.kh-portal)) .sync-dot[data-s="pending"] i::after{animation:kp-sdRing 1.8s ease-out infinite}
+:where(html:where(.kh-portal)) .sync-dot{--sd:var(--accent)}
+:where(html:where(.kh-portal)) .sync-dot[data-s="synced"]{--sd:var(--accent)}
+:where(html:where(.kh-portal)) .sync-dot[data-s="pending"] i{animation-duration:.9s}
+@keyframes kp-sdPulse{0%,100%{transform:scale(.75)}50%{transform:scale(1.3)}}
+@keyframes kp-sdRing{0%{transform:scale(1);opacity:.5}100%{transform:scale(2.7);opacity:0}}
+:where(html:where(.kh-portal)) .sync-dot:active{transform:scale(.9)}
+@media (prefers-reduced-motion:reduce){
+:where(html:where(.kh-portal)) .sync-dot i,:where(html:where(.kh-portal)) .sync-dot i::after{animation:none}
+}
+:where(html:where(.kh-portal)) .kh-mtxt{font-size:14px;line-height:1.55;color:var(--ink)}
+:where(html:where(.kh-portal)) .kh-mtxt p{margin:0 0 8px}
+:where(html:where(.kh-portal)) .kh-mtxt .kh-mnote{font-size:12px;color:var(--ink-soft)}
+:where(html:where(.kh-portal)) .ad-card{background:#fff8ea;border:1px solid var(--gold-line);border-radius:12px;padding:14px;box-shadow:var(--card-shadow);cursor:pointer;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:6px}
+:where(html:where(.kh-portal)) .ad-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--blue)}
+:where(html:where(.kh-portal)) .ad-card .ad-head{font-size:17px;font-weight:800;color:var(--ink);word-break:break-word}
+:where(html:where(.kh-portal)) .ad-card .ad-detail{font-size:13px;color:var(--ink-soft);line-height:1.4;word-break:break-word}
+:where(html:where(.kh-portal)) .ad-card .ad-comment{font-size:12px;font-weight:600;color:var(--amber);word-break:break-word}
+:where(html:where(.kh-portal)) .ad-card .ad-link{font-size:11px;color:var(--blue);word-break:break-all}
+:where(html:where(.kh-portal)) .ad-card .ad-actions{display:flex;gap:6px;margin-top:4px}
+:where(html:where(.kh-portal)) .ad-card .ad-actions button{border:1px solid var(--gold-line);background:var(--paper-dark);border-radius:8px;padding:6px 10px;font-size:13px;font-weight:700;cursor:pointer;color:var(--ink-soft)}
+:where(html:where(.kh-portal)) .ad-card .ad-actions .ad-open{background:var(--blue);color:#fff;border-color:var(--blue);flex:1}
+:where(html:where(.kh-portal)) .ad-card .ad-actions .ad-wa{display:flex;align-items:center;justify-content:center;padding:4px 8px}
+:where(html:where(.kh-portal)) .ad-card .ad-actions .ad-wa svg{display:block}
+:where(html:where(.kh-portal)) .char-count{font-size:11px;color:var(--ink-soft);text-align:right;margin-top:3px}
+:where(html:where(.kh-portal)) .strict-row{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+:where(html:where(.kh-portal)) .strict-hint{font-size:11px;color:var(--ink-soft);flex:1;min-width:160px}
+:where(html:where(.kh-portal)) .ad-dp img{padding:0!important;background:transparent!important;object-fit:cover!important}
+:where(html:where(.kh-portal)) .ad-actions button.on{background:var(--ledger-red);color:#fff;border-color:var(--ledger-red)}
+:where(html:where(.kh-portal)) .ad-actions button:disabled{opacity:.45;cursor:default}
+:where(html:where(.kh-portal)) .ad-status{display:inline-block;font-size:11px;font-weight:800;padding:3px 9px;border-radius:20px;align-self:flex-start}
+:where(html:where(.kh-portal)) .ad-status.pending{background:rgba(184,134,11,.15);color:var(--amber)}
+:where(html:where(.kh-portal)) .ad-status.approved{background:rgba(63,111,82,.15);color:var(--paid-green)}
+:where(html:where(.kh-portal)) .ad-status.rejected{background:rgba(122,16,16,.12);color:#7a1010}
+:where(html:where(.kh-portal)) .ad-err{background:rgba(122,16,16,.1);color:#7a1010;border-radius:10px;padding:10px 12px;font-size:12.5px;font-weight:600;margin-bottom:12px}
+:where(html:where(.kh-portal)) .ad-mine-tag{font-size:11px;color:var(--ink-soft);font-weight:700}
+:where(html:where(.kh-portal)) .set-row.tap:focus-visible,:where(html:where(.kh-portal)) .back-btn:focus-visible,:where(html:where(.kh-portal)) .tab-btn:focus-visible,:where(html:where(.kh-portal)) .add-btn:focus-visible,:where(html:where(.kh-portal)) .auth-btn:focus-visible,:where(html:where(.kh-portal)) .icon-btn:focus-visible{outline:2px solid var(--accent,#111);outline-offset:2px}
+:where(html:where(.kh-portal)) .set-row.tap:focus-visible{outline-offset:-2px}
+@keyframes khUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes khFwd{from{opacity:0;transform:translateX(34px)}to{opacity:1;transform:none}}
+@keyframes khBk{from{opacity:0;transform:translateX(-34px)}to{opacity:1;transform:none}}
+@keyframes khL{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+@keyframes khR{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
+@keyframes khFade{from{opacity:0}to{opacity:1}}
+@keyframes khSheet{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes khItem{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes khPopIn{0%{opacity:0;transform:scale(.5)}60%{opacity:1;transform:scale(1.14)}100%{opacity:1;transform:none}}
+@keyframes khPulse{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 14px rgba(37,211,102,0)}}
+@keyframes khSel{0%{transform:scale(.97)}60%{transform:scale(1.03)}100%{transform:none}}
+@keyframes khSlideUp{0%{opacity:1;transform:none;max-height:460px}100%{opacity:0;transform:translateY(-34px);max-height:0;margin-top:0;margin-bottom:0;padding-top:0;padding-bottom:0;border-width:0}}
+:where(html:where(.kh-portal)) #root.kh-up>:not(header.top):not(.tabs){animation:khUp .42s cubic-bezier(.22,1,.36,1) both}
+:where(html:where(.kh-portal)) #root.kh-fwd>:not(header.top):not(.tabs){animation:khFwd .36s cubic-bezier(.22,1,.36,1) both}
+:where(html:where(.kh-portal)) #root.kh-bk>:not(header.top):not(.tabs){animation:khBk .36s cubic-bezier(.22,1,.36,1) both}
+:where(html:where(.kh-portal)) #root.kh-l>:not(header.top):not(.tabs){animation:khL .34s cubic-bezier(.22,1,.36,1) both}
+:where(html:where(.kh-portal)) #root.kh-r>:not(header.top):not(.tabs){animation:khR .34s cubic-bezier(.22,1,.36,1) both}
+:where(html:where(.kh-portal)) .kh-item{animation:khItem .46s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i,0) * 45ms + 70ms)}
+:where(html:where(.kh-portal)) .modal-overlay{animation:khFade .22s ease both}
+:where(html:where(.kh-portal)) .modal-overlay>*{animation:khSheet .3s cubic-bezier(.22,1,.36,1) both}
+:where(html:where(.kh-portal)) .toast{animation:khFade .25s ease both}
+:where(html:where(.kh-portal)) .kh-pop{animation:khPopIn .55s cubic-bezier(.2,.9,.3,1.3) both,khPulse 1.6s ease-out .6s 2}
+:where(html:where(.kh-portal)) .kh-pa{max-width:420px;margin:18px auto;text-align:center;overflow:hidden}
+:where(html:where(.kh-portal)) .kh-pa .field{text-align:left}
+:where(html:where(.kh-portal)) .kh-pa .field label{display:block;text-align:center}
+:where(html:where(.kh-portal)) .kh-pa input{text-align:center}
+:where(html:where(.kh-portal)) .kh-pa .paymethod-row{justify-content:center}
+:where(html:where(.kh-portal)) .kh-pa.kh-out{animation:khSlideUp .44s cubic-bezier(.4,0,.2,1) forwards;pointer-events:none}
+:where(html:where(.kh-portal)) .qr-img{animation:khFade .6s ease both}
+:where(html:where(.kh-portal)) .plan-card.selected:not(.kh-item){animation:khSel .32s ease}
+:where(html:where(.kh-portal)) button,:where(html:where(.kh-portal)) .set-row.tap,:where(html:where(.kh-portal)) .plan-card,:where(html:where(.kh-portal)) .cust-card,:where(html:where(.kh-portal)) .paymethod-opt{transition:transform .15s ease,box-shadow .2s ease,background-color .2s ease,border-color .2s ease,opacity .2s ease,filter .2s ease}
+:where(html:where(.kh-portal)) input,:where(html:where(.kh-portal)) select,:where(html:where(.kh-portal)) textarea{transition:border-color .2s ease,box-shadow .2s ease}
+:where(html:where(.kh-portal)) .sw,:where(html:where(.kh-portal)) .sw i{transition:all .22s cubic-bezier(.4,0,.2,1)}
+:where(html:where(.kh-portal)) .add-btn:active,:where(html:where(.kh-portal)) .plan-card:active,:where(html:where(.kh-portal)) .set-row.tap:active,:where(html:where(.kh-portal)) .wa-img-btn:active,:where(html:where(.kh-portal)) .paymethod-opt:active,:where(html:where(.kh-portal)) .back-btn:active,:where(html:where(.kh-portal)) .tab-btn:active,:where(html:where(.kh-portal)) .cust-card:active{transform:scale(.97)}
+@media (hover:hover){
+:where(html:where(.kh-portal)) .plan-card:hover,:where(html:where(.kh-portal)) .cust-card:hover{transform:translateY(-2px)}
+:where(html:where(.kh-portal)) .add-btn:hover{filter:brightness(1.08)}
+:where(html:where(.kh-portal)) .set-row.tap:hover{filter:brightness(.97)}
+}
+:where(html:where(.kh-portal)) #kh-net{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 14px;padding-top:calc(8px + env(safe-area-inset-top,0px));font:600 13px Inter,system-ui,sans-serif;color:#fff;transform:translateY(-110%);transition:transform .35s cubic-bezier(.22,1,.36,1);pointer-events:none}
+:where(html:where(.kh-portal)) #kh-net.show{transform:none}
+:where(html:where(.kh-portal)) #kh-net.off{background:#b42318}
+:where(html:where(.kh-portal)) #kh-net.on{background:#157f3b}
+@media (prefers-reduced-motion:reduce){
+:where(html:where(.kh-portal)) #root[class*="kh-"]>*,:where(html:where(.kh-portal)) .kh-item{animation-name:khFade!important;animation-delay:0s!important;animation-duration:.2s!important}
+:where(html:where(.kh-portal)) .kh-pop,:where(html:where(.kh-portal)) .kh-pa.kh-out{animation-duration:.2s!important}
+}
+:where(html:where(.kh-portal)) .ad-pop-top .ad-pop-x{width:auto;height:34px;padding:0 16px;border-radius:99px;font:700 13px Inter,sans-serif}
+:where(html:where(.kh-portal)) .set-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+:where(html:where(.kh-portal)) .set-top .set-t{margin:0}
+:where(html:where(.kh-portal)) .set-row .add-btn{width:auto;margin:0;padding:8px 14px;font-size:12px;flex-shrink:0}
+:where(html:where(.kh-portal)) .exp-row{display:flex;gap:10px;align-items:stretch;margin:4px 0 14px}
+:where(html:where(.kh-portal)) .exp-big{flex:1;border:0;border-radius:14px;padding:16px 14px;background:var(--accent,#4aa8e8);color:var(--on-accent,#fff);font:700 16px Inter,sans-serif;text-align:left;cursor:pointer;box-shadow:var(--card-shadow)}
+:where(html:where(.kh-portal)) .exp-big small{display:block;font:500 12px Inter,sans-serif;opacity:.9;margin-top:4px}
+:where(html:where(.kh-portal)) .exp-small{width:34%;min-width:96px;border:1px solid var(--line,#e5e5e5);border-radius:14px;padding:16px 10px;background:var(--card2,#f2f2f2);color:var(--ink,#333);font:600 13px Inter,sans-serif;cursor:pointer}
+:where(html:where(.kh-portal)) .sync-dot[data-s="synced"] i{width:8px;height:8px}
+:where(html:where(.kh-portal)) .ow-card{background:var(--card2,#f2f2f2);border-radius:14px;padding:14px;margin:10px 0;box-shadow:var(--card-shadow)}
+:where(html:where(.kh-portal)) .ow-card label{display:block;font:600 12px Inter,sans-serif;color:var(--ink-soft,#777);margin:10px 0 4px}
+:where(html:where(.kh-portal)) .ow-card input{width:100%;padding:10px 12px;border:1px solid var(--line,#e5e5e5);border-radius:10px;background:var(--input,#f9f9f9);color:var(--ink,#333);font:500 15px Inter,sans-serif}
+:where(html:where(.kh-portal)) .ow-big{font:800 24px Inter,sans-serif;color:var(--ink,#333);margin:2px 0}
+:where(html:where(.kh-portal)) .ow-hist{font:500 13px Inter,sans-serif;color:var(--ink-soft,#777);padding:8px 2px;border-bottom:1px dashed var(--line,#e5e5e5)}
+:where(html:where(.kh-portal)) .ow-note{font:500 12px Inter,sans-serif;color:var(--ink-soft,#777);margin-top:4px}
+:where(html:where(.kh-portal)) [hidden]{display:none!important}
+.kh-gate{position:fixed;inset:0;z-index:9999;background:var(--paper);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;font-family:'Inter',sans-serif}
+.kh-gate-card{width:100%;max-width:380px;background:var(--card);border:1px solid var(--gold-line);border-radius:18px;padding:22px;box-shadow:var(--card-shadow);color:var(--ink);animation:khUp .45s cubic-bezier(.22,1,.36,1) both}
+.kh-gate-card h1{margin:0 0 4px;color:var(--ledger-red);font-size:24px;text-align:left}
+.kh-gate-sub{font-size:12px;color:var(--ink-soft);margin:0 0 14px}
+.kh-gate-msg{min-height:16px;font-size:12px;font-weight:700;color:var(--ledger-red);margin:-2px 0 8px}
+.kh-gate-msg.ok{color:var(--paid-green)}
+.kh-gate-user{font-size:30px;font-weight:800;letter-spacing:1px;text-align:center;background:var(--paper-dark);border:1px solid var(--gold-line);border-radius:12px;padding:14px;margin:6px 0 12px;color:var(--ink)}
+.kh-gate .add-btn{margin-bottom:8px}
+.kh-gate .add-btn.secondary{background:transparent;color:var(--ink-soft);border:1px solid var(--gold-line)}
+:where(html:where(.kh-portal)) .kh-toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:10000;background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:99px;font:600 13px Inter,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:92vw;text-align:center;animation:khUp .3s ease both}
+:where(html:where(.kh-portal)) .where{font-size:12px;color:var(--ink-soft);margin:6px 2px 12px}
+:where(html:where(.kh-portal)) .open-app{display:block;text-align:center;margin:22px 0 6px;color:var(--ledger-red);font-weight:700;font-size:13px;text-decoration:none}
+:where(html:where(.kh-portal)) .portal-admin-tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;background:var(--ledger-red);color:var(--bg);border-radius:99px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+:where(html:where(.kh-portal)) .empty-page{text-align:center;padding:40px 18px;color:var(--ink-soft);font-size:14px}
+.pc-swatches{display:flex;gap:10px;flex-wrap:wrap}
+.pc-sw{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;transition:transform .12s ease}
+.pc-sw:active{transform:scale(.9)}
+.pc-sw.on{box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--ink)}
+.pc-custom{display:flex;align-items:center;gap:10px;margin-top:12px}
+.pc-custom input[type=color]{width:48px;height:38px;border:1px solid var(--line);border-radius:10px;background:none;padding:2px;cursor:pointer}
+.pc-modes{display:flex;gap:8px;flex-wrap:wrap}
+.pc-modes .chip-toggle{margin-bottom:0}
+:where(html:where(.kh-portal)) .chip-toggle.on{background:var(--ledger-red);color:var(--bg);border-color:var(--ledger-red)}
+:where(html:where(.kh-portal)) .adm-stat{margin-bottom:0}
+:where(html:where(.kh-portal)) .adm-user{font-size:15px;font-weight:800;margin:0 0 4px}
+:where(html:where(.kh-portal)) .txn-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+@media (prefers-reduced-motion:reduce){
+.kh-gate-card,:where(html:where(.kh-portal)) .kh-toast{animation:none}
+}
+:where(html:where(.kh-portal)) .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;overflow:visible}
+:where(html:where(.kh-portal)) .tabs .tab-btn{flex:none;min-width:0;white-space:nowrap;padding:9px 6px;font-size:13px}
+:where(html:where(.kh-portal)) .ow-big{font-size:28px;font-weight:800;color:var(--ink);margin:2px 0}
+.m-0{margin:0}
+.mb-0{margin-bottom:0}
+.mb-8{margin-bottom:8px}
+.mb-10{margin-bottom:10px}
+.mt-8{margin-top:8px}
+.mt-10{margin-top:10px}
+.mt-12{margin-top:12px}
+.m-10-0-8{margin:10px 0 8px}
+.m-14-0-8{margin:14px 0 8px}
+:where(html:where(.kh-portal)) .span-full{grid-column:1/-1}
+:where(html:where(.kh-portal)) .strong-ink{font-weight:700;color:var(--ink)}
+:where(html:where(.kh-portal)) .portal-av{width:42px;height:42px;border-radius:50%;flex-shrink:0}
+:where(html:where(.kh-portal)) .boot-error{padding:24px;font-family:sans-serif}
+:where(html:where(.kh-portal)) .adm-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+:where(html:where(.kh-portal)) .act-btn{margin:0;width:auto;padding:8px 14px}
+:where(html:where(.kh-portal)) .act-danger{background:#7a1010}
+:where(html:where(.kh-portal)) .tabs.tabs-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+.acc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;overflow-wrap:anywhere}
